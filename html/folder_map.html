@@ -411,12 +411,23 @@ python calabria2/steps/step_total.py --skip-official</pre>
 <p>The file must stay valid JSON (commas between items, no comma after the last one, double quotes). Keys that begin with an underscore are only notes. If the syntax is broken (for example a comma after the last item), step 7 stops with a <code>JSONDecodeError</code> that gives the line and column, and your old <code>outputs/</code> is left untouched. But step 7 does <b>not</b> check that the values make sense: a reversed range <code>[1.2, 1.0, 0.8]</code> is accepted and replaces <code>outputs/</code> with meaningless results. Keep the copy from point 1, and check the numbers. The keys you will change most are listed in <a href="../ptha_python/html/docs/customise.html"><code>ptha_python/html/docs/customise.html</code></a> and <a href="../ptha_python/html/docs/input_json.html"><code>input_json.html</code></a>.</p>
 
 <h3>3. Re-run step 7 and what comes after it</h3>
-<div class="warn"><b>Unless the edit changes the unit-source length.</b> If you changed <code>geometry.desired_unit_source_length</code> (for example 50 to 40 km), step 7 alone fails with <code>convergent_slip_profile has 15 values but the source has 18 along-strike columns</code>. The length changes the number of columns, and the per-column convergence profiles in the JSON were computed by step 3 on the old mesh. In that case set the same value in <code>DESIRED_LENGTH_KM</code> of <code>steps/step2_build_grid.py</code> and run these first (this rebuilds the JSON, so your other hand edits of it are lost, note them before):
+<div class="warn"><b>Unless the edit changes the unit-source length.</b> If you changed <code>geometry.desired_unit_source_length</code> (for example 50 to 40 km), step 7 alone fails with <code>convergent_slip_profile has 15 values but the source has 18 along-strike columns</code>. The length changes the number of columns, and the per-column convergence profiles in the JSON were computed by step 3 on the old mesh. To keep your hand-edited JSON, do not run step 6 (it never overwrites an existing JSON, and <code>--force</code> would discard your edits). Instead:
+<ol>
+<li>Set the same value in <code>DESIRED_LENGTH_KM</code> of <code>steps/step2_build_grid.py</code>. If you do not, step 2 and step 3 keep working on the old 50 km mesh.</li>
+<li>Run these three steps (step 5 only matters if the GCMT selection depends on the mesh; for Calabria it finds 0 events either way):
 <pre class="copyable">python calabria2/steps/step2_build_grid.py
 python calabria2/steps/step3_convergence.py
-python calabria2/steps/step5_subset_gcmt.py
-python calabria2/steps/step6_write_input.py --force</pre>
-Then continue with the commands below. Changing only the width (<code>desired_unit_source_width</code>) keeps the columns, so for it step 7 onward is enough. To avoid editing step 2, generate a new folder with <code>generate.py --length-km 40 --width-km 40</code> instead.</div>
+python calabria2/steps/step5_subset_gcmt.py</pre></li>
+<li>Copy the new values into your JSON by hand. The new profiles must have the new number of columns (18 for 40 km, not 15):
+<table style="border-collapse:collapse;font-size:14px;background:#fff">
+<tr style="background:var(--gray-bg);text-align:left"><th style="padding:4px 8px;border:1px solid var(--line)">Field in the JSON</th><th style="padding:4px 8px;border:1px solid var(--line)">Take it from</th></tr>
+<tr><td style="padding:4px 8px;border:1px solid var(--line)"><code>rates.convergent_slip_profile</code></td><td style="padding:4px 8px;border:1px solid var(--line)"><code>convergent_slip_mm_per_yr</code> in <code>data/convergence_per_column.json</code></td></tr>
+<tr><td style="padding:4px 8px;border:1px solid var(--line)"><code>rates.convergence_profile</code></td><td style="padding:4px 8px;border:1px solid var(--line)"><code>div_mm_per_yr</code> in <code>data/convergence_per_column.json</code></td></tr>
+<tr><td style="padding:4px 8px;border:1px solid var(--line)"><code>rates.tectonic_convergence_mm_per_yr</code></td><td style="padding:4px 8px;border:1px solid var(--line)"><code>area_weighted_mean_mm_per_yr</code> in the same file, or <code>data/convergence.txt</code></td></tr>
+<tr><td style="padding:4px 8px;border:1px solid var(--line)"><code>geometry.desired_unit_source_length</code></td><td style="padding:4px 8px;border:1px solid var(--line)">the value you put in step 2 (and the width, if you changed it too)</td></tr>
+</table></li>
+</ol>
+Then continue with the commands below. Changing only the width (<code>desired_unit_source_width</code>) keeps the columns, so for it step 7 onward is enough. If you have no hand edits to keep, <code>step6_write_input.py --force</code> after steps 2, 3 and 5 does all of this for you (and discards your edits).</div>
 <pre class="copyable">python calabria2/steps/step7_run.py
 python calabria2/steps/step7b_stochastic_slip.py
 python calabria2/steps/step7d_export_nc.py
@@ -429,7 +440,7 @@ python calabria2/steps/step9_report.py</pre>
 <li><b>step9_report.py</b>: rebuilds <code>report.html</code> and <code>outputs/exports/</code> from the new results. Without it the report still shows the old numbers.</li>
 <li><b>Not needed</b> (unless you changed the length, see the box above): steps 1 to 6 (geometry, mesh, convergence, earthquakes) did not change, and step 8 (the PTHA18 official run) does not read your edit.</li>
 </ul>
-<div class="warn"><b>Do not run</b> <code>step6_write_input.py --force</code> or <code>step_total.py --auto-clip</code> now (except for a length change, see above): both rebuild the JSON and throw your edit away. A plain <code>step_total.py --skip-official</code> also works (it keeps your edited JSON, because step 6 never overwrites an existing one), but it repeats steps 1 to 6 for no reason (a full run takes several minutes). Keep a copy of your edited JSON, for example next to the original.</div>
+<div class="warn"><b>Do not run</b> <code>step6_write_input.py --force</code> or <code>step_total.py --auto-clip</code> now: both rebuild the JSON and throw your edit away. A plain <code>step_total.py --skip-official</code> also works (it keeps your edited JSON, because step 6 never overwrites an existing one), but it repeats steps 1 to 6 for no reason (a full run takes several minutes). Keep a copy of your edited JSON, for example next to the original.</div>
 
 <h3>4. Compare with what you had</h3>
 <pre class="copyable">python -c "import pandas as pd; a=pd.read_csv('outputs_calabria2_before/rate_curves.csv'); b=pd.read_csv('calabria2/outputs/rate_curves.csv'); print(pd.DataFrame({'Mw':a.Mw.round(2),'before':a.exceedance_rate_unsegmented,'after':b.exceedance_rate_unsegmented}).iloc[::10].to_string(index=False))"</pre>
@@ -438,9 +449,9 @@ python calabria2/steps/step9_report.py</pre>
 <h3>What if I change something other than the JSON?</h3>
 <table style="border-collapse:collapse;font-size:14.5px;width:100%;background:#fff">
 <tr style="background:var(--gray-bg);text-align:left"><th style="padding:6px 10px;border:1px solid var(--line)">I changed</th><th style="padding:6px 10px;border:1px solid var(--line)">Re-run</th></tr>
-<tr><td style="padding:6px 10px;border:1px solid var(--line)">Only the JSON (this section), except the unit-source length (next row)</td><td style="padding:6px 10px;border:1px solid var(--line)">7, 7b, (7c), (7d), 9</td></tr>
+<tr><td style="padding:6px 10px;border:1px solid var(--line)">Only the JSON (this section), except the unit-source length (see the box in step 3 above: 2, 3, 5, then copy 4 fields by hand, no step 6)</td><td style="padding:6px 10px;border:1px solid var(--line)">7, 7b, (7c), (7d), 9</td></tr>
 <tr><td style="padding:6px 10px;border:1px solid var(--line)">The convergence (<code>CONVERGENCE_OVERRIDE_MM_PER_YR</code> in step 3)</td><td style="padding:6px 10px;border:1px solid var(--line)">3, then <code>step6_write_input.py --force</code>, then 7, 7b, (7c), (7d), 9. The <code>--force</code> rebuilds the JSON, so your other hand edits of it are lost.</td></tr>
-<tr><td style="padding:6px 10px;border:1px solid var(--line)">The mesh size (<code>DESIRED_LENGTH_KM</code> or <code>DESIRED_WIDTH_KM</code> in step 2, or <code>desired_unit_source_length</code> in the JSON)</td><td style="padding:6px 10px;border:1px solid var(--line)">2, 3, 5, then <code>step6_write_input.py --force</code>, then 7, 7b, (7c), (7d), 9</td></tr>
+<tr><td style="padding:6px 10px;border:1px solid var(--line)">The mesh size (<code>DESIRED_LENGTH_KM</code> or <code>DESIRED_WIDTH_KM</code> in step 2) and you accept a rebuilt JSON</td><td style="padding:6px 10px;border:1px solid var(--line)">2, 3, 5, then <code>step6_write_input.py --force</code>, then 7, 7b, (7c), (7d), 9</td></tr>
 <tr><td style="padding:6px 10px;border:1px solid var(--line)">The GCMT window or the earthquake selection (steps 4, 5, 6)</td><td style="padding:6px 10px;border:1px solid var(--line)">4 and 5 (or just 5), then <code>step6_write_input.py --force</code>, then 7, 7b, (7c), (7d), 9</td></tr>
 <tr><td style="padding:6px 10px;border:1px solid var(--line)">An option of <code>generate.py</code> (for example <code>--cell-size</code>, <code>--segmented</code>)</td><td style="padding:6px 10px;border:1px solid var(--line)">Nothing in place: run <code>generate.py</code> again with a new <code>--folder</code> (an existing folder is never overwritten) and <code>step_total.py</code> on it</td></tr>
 </table>
