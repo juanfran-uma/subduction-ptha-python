@@ -426,7 +426,7 @@ python calabria2/steps/step5_subset_gcmt.py</pre></li>
 <tr><td style="padding:4px 8px;border:1px solid var(--line)"><code>rates.tectonic_convergence_mm_per_yr</code></td><td style="padding:4px 8px;border:1px solid var(--line)"><code>area_weighted_mean_mm_per_yr</code> in the same file, or <code>data/convergence.txt</code></td></tr>
 </table></li>
 </ol>
-Then run the commands below (7, 7b, 7d, 9). The width (<code>desired_unit_source_width</code>) keeps the columns, so after changing only the width, step 7 onward is enough. If you have no hand edits to keep, <code>step6_write_input.py --force</code> after steps 2, 3 and 5 does the copying for you (and discards your edits).</div>
+Then run the commands below (7, 7b, 7d, 9). The width (<code>desired_unit_source_width</code>) keeps the columns, so after changing only the width, step 7 onward is enough. If you have no hand edits to keep, <code>step6_write_input.py --force</code> after steps 2, 3 and 5 does the copying for you (and discards your edits). <b>If you already know you want 40 km</b>, you can avoid all of this: <code>generate.py</code> accepts <code>--length-km 40 --width-km 40</code>, so a new folder is built at that size from step 2 on and nothing has to be changed afterwards.</div>
 <pre class="copyable">python calabria2/steps/step7_run.py
 python calabria2/steps/step7b_stochastic_slip.py
 python calabria2/steps/step7d_export_nc.py
