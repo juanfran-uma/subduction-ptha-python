@@ -20,6 +20,8 @@
   <div class="crumb">Start</div>
   <h1>Start here: from zero to your first result</h1>
   <p class="lead">This page takes you from an empty computer to an open report, one small step at a time. Click a step to open it. Every step says what you type, and what that does. You do not need to know Python to follow it. You only need to copy the commands into a terminal.</p>
+  <noscript><p><b>The side menu needs JavaScript.</b> Without it, go to the <a href="index.html">home page</a>, which lists every page.</p></noscript>
+  <div class="callout"><span class="lbl">Lost in the folders?</span>The <a href="../../../html/folder_map.html">folder map</a> shows what is in each folder and file of the repository, and which ones you run, edit or only read.</div>
 </section>
 
 <section>
@@ -82,9 +84,9 @@
     <summary>Step 2. Get the code <span class="tag">once</span></summary>
     <div class="body">
       <p class="why"><b>What this does:</b> copies the repository to your computer and moves the terminal into it.</p>
-      <div class="code"><pre>git clone &lt;repository URL&gt;
-cd &lt;the cloned folder&gt;</pre></div>
-      <p>Replace the two placeholders with the address of the repository and the name of the folder that <code>git clone</code> creates. From now on, every command is typed in this folder.</p>
+      <div class="code"><pre>git clone https://github.com/juanfran-uma/subduction-ptha-python
+cd subduction-ptha-python</pre></div>
+      <p>From now on, every command is typed in this folder: the <b>repository root</b>, the one that holds <code>requirements.txt</code> and <code>ptha_python/</code>. If you received the project as a zip file or a shared folder instead, unzip it and open the terminal in that folder (skip the two lines above).</p>
     </div>
   </details>
 
@@ -162,7 +164,7 @@ pip install -r requirements.txt</pre></div></div>
         <tr><td>5</td><td>Earthquakes of the zone</td><td>Keeps the earthquakes that happened on this interface, to fit how often large ones occur.</td></tr>
         <tr><td>6</td><td>The input file</td><td>Collects every number the engine needs into one file, <code>inputs/input_&lt;zone&gt;_scratch.json</code>, and notes where each number comes from.</td></tr>
         <tr><td>7</td><td>Logic tree and rates</td><td>The engine. It builds the possible ruptures and computes how often each magnitude is exceeded, over many alternative models (the logic tree).</td></tr>
-        <tr><td>7b, 7c</td><td>Slip variants <span class="opt-tag">optional</span></td><td>7b builds ruptures with uneven slip. 7c uses a shear modulus that changes with depth (only with <code>--variable-mu on</code>).</td></tr>
+        <tr><td>7b, 7c, 7d</td><td>Slip variants <span class="opt-tag">optional</span></td><td>7b builds ruptures with uneven slip. 7c uses a shear modulus that changes with depth (only with <code>--variable-mu on</code>). 7d writes the uneven-slip scenarios as one netCDF table, laid out like the file PTHA18 publishes.</td></tr>
         <tr><td>8</td><td>PTHA18's own run <span class="opt-tag">optional</span></td><td>Runs the official PTHA18 inputs through the same engine, for a comparison. Needs R.</td></tr>
         <tr><td>9</td><td>The report</td><td>Writes <code>report.html</code>, one page with every figure and number above.</td></tr>
       </table></div>
@@ -245,16 +247,16 @@ pip install -r requirements.txt</pre></div></div>
   <h2 id="cheat">The short version</h2>
   <p>After the installation, a new zone is only the two commands under "for every zone". This is the Windows PowerShell version; on macOS and Linux, use the activation line of step 3.</p>
   <div class="code"><pre><span class="cm"># once</span>
-git clone &lt;repository URL&gt;
-cd &lt;the cloned folder&gt;
+git clone https://github.com/juanfran-uma/subduction-ptha-python
+cd subduction-ptha-python
 py -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 
 <span class="cm"># for every zone</span>
-python ptha_python/generate.py calabria --zone calabria2 --rupture-size local
-python calabria2/steps/step_total.py --skip-official
-<span class="cm"># then open calabria2/report.html and calabria2/mesh/mesh_3d.html</span></pre></div>
+python ptha_python/generate.py kermadec --zone kermadectonga2 --folder kermadectonga2
+python kermadectonga2/steps/step_total.py --skip-official
+<span class="cm"># then open kermadectonga2/report.html and kermadectonga2/mesh/mesh_3d.html</span></pre></div>
 </section>
 
 <nav class="pager" id="pager"></nav>

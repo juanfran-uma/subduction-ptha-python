@@ -14,13 +14,13 @@
 <section id="top">
   <div class="crumb">Start</div>
   <h1>The nine steps</h1>
-  <p class="lead">A run is nine numbered scripts, plus the two lettered ones 7b and 7c, in a fixed order, and <code>step_total.py</code> runs them all. Each script reads the files the earlier ones wrote and writes its own. Steps 1 to 7 and step 9 are required; steps 7b, 7c and 8 are optional. This page lists what each step reads and writes, and how a run goes from start to report.</p>
+  <p class="lead">A run is nine numbered scripts, plus the three lettered ones 7b, 7c and 7d, in a fixed order, and <code>step_total.py</code> runs them all. Each script reads the files the earlier ones wrote and writes its own. Steps 1 to 7 and step 9 are required; steps 7b, 7c, 7d and 8 are optional (step 8 is one of the nine, but it needs R). This page lists what each step reads and writes, and how a run goes from start to report.</p>
 </section>
 
 <section>
   <h2 id="diagram">The flow</h2>
   <figure class="fig">
-    <svg viewBox="0 0 960 330" role="img" aria-label="Nine steps in four stages: geometry (steps 1 and 2), convergence (step 3), earthquakes (steps 4 and 5), and the engine and report (steps 6, 7 and 9). Steps 7b, 7c and 8 are optional and drawn dashed.">
+    <svg viewBox="0 0 960 330" role="img" aria-label="Nine steps in four stages: geometry (steps 1 and 2), convergence (step 3), earthquakes (steps 4 and 5), and the engine and report (steps 6, 7 and 9). Steps 7b, 7c, 7d and 8 are optional; 7b, 7c and 8 are drawn dashed and 7d is not drawn.">
       <defs><marker id="pl-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a93a3"/></marker></defs>
       <text x="20" y="22" font-size="12" font-weight="700" fill="#5b6475">GEOMETRY</text>
       <text x="250" y="22" font-size="12" font-weight="700" fill="#5b6475">PLATE SPEED</text>
@@ -70,7 +70,7 @@
         <path d="M800,96 L800,128"/>
         <path d="M800,190 L800,222"/>
       </g>
-      <text x="20" y="318" font-size="12" fill="#5b6475">Step 3 also feeds step 6 directly, and step 6 gathers steps 1 to 5 into the input file. Steps 7b and 7c are optional; their output never changes the rates of step 7.</text>
+      <text x="20" y="318" font-size="12" fill="#5b6475">Step 3 also feeds step 6 directly, and step 6 gathers steps 1 to 5 into the input file. Steps 7b, 7c and 7d (not drawn) are optional; their output never changes the rates of step 7.</text>
     </svg>
     <figcaption><b>Nine steps in four stages.</b> Colours follow the rest of the guide: green for the geometry, orange for the plate speed, purple for the earthquakes, blue for the engine and the report, and grey and dashed for the optional steps.</figcaption>
   </figure>
@@ -91,10 +91,11 @@
     <tr><td><b>7</b> <a href="engine.html">Logic tree and rates</a></td><td>the input file of step 6 (and the saved mesh of step 2, when its settings match)</td><td>the whole <code>outputs/</code> folder, replaced as a unit: <code>rate_curves.csv</code>, <code>exceedance_rate_percentiles.csv</code>, <code>logic_tree_branches_ZONE.csv</code>, <code>logic_tree_summary.csv</code>, <code>scenario_rates_ZONE.csv</code>, <code>conditional_prob_ZONE.csv</code>, <code>integrated_slip_ZONE.csv</code>, <code>segmentation.csv</code> and <code>figures/</code>; a segmented run also has these per segment</td><td>yes</td></tr>
     <tr><td><b>7b</b> <a href="hs_vaus.html">HS and VAUS slip</a></td><td>the input file (it rebuilds the mesh and the scenarios) and <code>outputs/scenario_rates_ZONE.csv</code> of step 7</td><td><code>outputs/hs_slip_fields/</code> and <code>outputs/vaus_slip_fields/</code>, each with <code>summary.csv</code> and <code>comparison_features.npz</code></td><td>no</td></tr>
     <tr><td><b>7c</b> <a href="variable_mu.html">Variable shear modulus</a></td><td>the input file, <code>outputs/scenario_rates_ZONE.csv</code> (step 7) and <code>outputs/hs_slip_fields/summary.csv</code> (step 7b)</td><td><code>inputs/input_ZONE_scratch_variable_mu.json</code>; in <code>outputs/</code> the files with <code>_variable_mu</code> in their name (scenario rates, rate curves, percentiles, branches, summary, <code>variable_mu_deviation_ZONE.csv</code>); and extra <code>variable_mu_*</code> columns in both <code>summary.csv</code> files of step 7b</td><td>no. <code>step_total.py</code> runs it only for a folder made with <code>--variable-mu on</code>. On its own it does nothing in a folder made with <code>--variable-mu off</code> unless run with <code>--force</code></td></tr>
+    <tr><td><b>7d</b> HS table as netCDF</td><td><code>outputs/hs_slip_fields/summary.csv</code> (step 7b), with the <code>variable_mu</code> columns of step 7c when they exist; the input file (for Mmin and the magnitude step); and <code>outputs/scenario_rates_ZONE.csv</code> of step 7 (or the <code>_source_zone</code> one of a segmented run)</td><td><code>outputs/nc/all_stochastic_slip_earthquake_events_ZONE.nc</code>: the heterogeneous-slip scenarios as one flat table (one row per scenario) laid out like the file PTHA18 publishes. It only reshapes what steps 7, 7b and 7c wrote: no number is computed here and nothing else in <code>outputs/</code> changes</td><td>no. <code>step_total.py</code> runs it after 7b and 7c, and a failure does not stop the run. It exists only in folders generated with the current version</td></tr>
     <tr><td><b>8</b> <a href="official.html">The official PTHA18 run</a></td><td>R with rptha, and the files of <code>official_ptha_data/</code>; PTHA18's saved session (1.34 GB) and the zone's tables are downloaded the first time</td><td><code>inputs/input_ZONE_official.json</code>, <code>outputs_official/</code> (the official run's CSV files, and <code>ptha18_reference/</code> with PTHA18's mesh table, convergence, GCMT count and cell outlines, plus the HS and VAUS comparison with <code>--download-hs</code>), read by step 9. For a zone PTHA18 never modelled it writes <code>outputs_official_status.txt</code> and stops without an error, before looking for R. At the repository root it also leaves <code>inputs/input_ZONE.json</code> and <code>runs/python/ZONE_official/</code></td><td>no</td></tr>
     <tr><td><b>9</b> <a href="report_guide.html">Report</a></td><td>everything the steps above wrote; the rates are not recomputed</td><td><code>report.html</code> (and <code>report_unsegmented.html</code> for a segmented run), <code>outputs/exports/</code> (<code>mesh_cells.csv</code>, <code>convergence.csv</code>, <code>convergence_profile.csv</code>, <code>posterior_mean_rate_curve.csv</code>, and on a segmented run <code>scenario_rates_source_zone.csv</code>; each with an <code>_official</code> twin when step 8 ran), and the mesh figures in <code>figures/</code> (<code>scratch_mesh_map.png</code> redrawn from the final input file, <code>scratch_mesh_map_convergence.png</code>, <code>mesh_profile.png</code>, and <code>segments_map.png</code> on a segmented run)</td><td>yes</td></tr>
   </table></div>
-  <p>Steps 7b, 7c and 8 change only their own outputs and the report sections that show them. Step 7 is the exception that matters when repeating steps: it replaces <code>outputs/</code> entirely, so run 7b (and 7c) again after it.</p>
+  <p>Steps 7b, 7c, 7d and 8 change only their own outputs and the report sections that show them. Step 7 is the exception that matters when repeating steps: it replaces <code>outputs/</code> entirely, so run 7b (and 7c, and 7d) again after it.</p>
 </section>
 
 <section>
@@ -102,8 +103,8 @@
   <p><code>step_total.py</code> does no work of its own. It starts each step script as a separate program, in the order of the table, so the result is the same as running them by hand. It prints <code>&gt;&gt;&gt; stepN_name.py</code> before each step and <code>Done in N min. See FOLDER/report.html</code> at the end, and then appends the command line, the date and the run time to <code>RUN.html</code>.</p>
   <ul class="tight">
     <li><b>Required steps</b> (1 to 7 and 9): the first one that fails stops the run with its exit code and the advice to fix the error and run again.</li>
-    <li><b>Optional steps</b> (7b, 7c, 8): a failure is printed and the run goes on to step 9, which writes the report without the section of the failed step.</li>
-    <li><code>--skip-official</code> leaves out step 8. <code>--skip-hs</code> leaves out 7b and 7c. Step 7c is also left out, with a message, when the folder was made with <code>--variable-mu off</code>.</li>
+    <li><b>Optional steps</b> (7b, 7c, 7d, 8): a failure is printed and the run goes on to step 9, which writes the report without the section of the failed step.</li>
+    <li><code>--skip-official</code> leaves out step 8. <code>--skip-hs</code> leaves out 7b, 7c and 7d. Step 7c is also left out, with a message, when the folder was made with <code>--variable-mu off</code>.</li>
     <li><code>--auto-clip</code> passes <code>--auto-clip</code> to step 1 and <code>--force</code> to step 6, so the input file is rebuilt and a hand edit of it is lost. <code>--download-official-hs-vaus</code> passes <code>--download-hs</code> to step 8.</li>
   </ul>
   <p>Every flag is described, with its effect, in <a href="reference.html#step-total">Options, files, columns</a>.</p>
@@ -131,7 +132,7 @@
   <p>The time of a run depends on the zone, its options and the machine, and <code>step_total.py</code> prints the total time at the end. In the reference runs, with step 8 skipped and the data already downloaded, the whole run took between 2.1 and 4.6 minutes for meshes of 26 to 312 unit sources (the table is on <a href="quickstart.html#run">Quick start</a>). The first run of a folder downloads its data, so it takes longer than a re-run. Four options shorten a run, each at a cost. The last two are flags of step 7b itself, given when that step is run on its own, for example <code>python NAME/steps/step7b_stochastic_slip.py --max-fields-per-mw 50</code>:</p>
   <ul class="tight">
     <li><code>--skip-official</code> skips step 8, which needs R, and the comparison with PTHA18 that it feeds.</li>
-    <li><code>--skip-hs</code> skips the optional steps 7b and 7c.</li>
+    <li><code>--skip-hs</code> skips the optional steps 7b, 7c and 7d.</li>
     <li><code>--max-placements-per-mw</code> and <code>--max-fields-per-mw</code> cap the number of heterogeneous-slip fields of step 7b. The result is faster and less exact.</li>
   </ul>
 </section>

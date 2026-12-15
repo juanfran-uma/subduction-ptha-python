@@ -14,10 +14,10 @@
 <section id="top">
   <div class="crumb">Documentation</div>
   <h1>ptha_python: PTHA18 earthquake sources from public data</h1>
-  <p class="lead">One command builds a complete earthquake source model for a subduction zone, in the way the Australian tsunami hazard assessment <b>PTHA18</b> built its own: the fault surface cut into cells, how fast the plates converge, which earthquakes have happened on the interface, and how often each possible earthquake is expected. It uses public data only. Where PTHA18 published its own files, the package checks itself against them.</p>
+  <p class="lead">One command builds a complete earthquake source model for a subduction zone, in the way the Australian tsunami hazard assessment <b>PTHA18</b> built its own: the fault surface cut into cells, how fast the plates converge, which earthquakes have happened on the interface, and how often each possible earthquake is expected. The main result is the <b>exceedance rate</b>: how many earthquakes per year are expected to reach at least a given magnitude, with its uncertainty. It uses public data only. Where PTHA18 published its own files, the package checks itself against them.</p>
 
   <div class="grid g4">
-    <div class="card kpi"><div class="num">9</div><div class="lbl">numbered steps, from download to report (step 8 is optional, and 7b and 7c are extra optional steps)</div></div>
+    <div class="card kpi"><div class="num">9</div><div class="lbl">numbered steps, from download to report (step 8 is optional, and 7b, 7c and 7d are extra optional steps)</div></div>
     <div class="card kpi"><div class="num">32,000</div><div class="lbl">logic-tree branches in the standard tree</div></div>
     <div class="card kpi"><div class="num">36</div><div class="lbl">zone names with a Berryman et al. (2015) mapping</div></div>
     <div class="card kpi"><div class="num">8</div><div class="lbl">SLAB2.0 regions cached with the package, so step 1 needs no download</div></div>
@@ -135,6 +135,7 @@ python kermadectonga2/steps/step_total.py --skip-official     <span class="cm">#
     <tr><td>see what each step does</td><td><a href="pipeline.html">The nine steps</a></td></tr>
     <tr><td>understand the geometry (contours, ends, mesh)</td><td><a href="step1.html">Contours from SLAB</a>, <a href="clean_ends.html">clean ends</a>, <a href="step2.html">the mesh</a>, <a href="discretizer.html">optimal, lm and mid</a>, <a href="cell_size.html">cell size</a>, <a href="mesh_file.html">an external mesh</a></td></tr>
     <tr><td>understand the rates</td><td><a href="step3.html">plate convergence</a> (<a href="convergence_sources.html">Bird or Bird + Griffin</a>), <a href="seismicity.html">earthquake catalogue</a>, <a href="input_json.html">input file</a>, <a href="engine.html">logic tree</a>, <a href="rupture_size.html">rupture size</a>, <a href="segmentation.html">segmentation</a>, <a href="hs_vaus.html">HS and VAUS slip</a>, <a href="variable_mu.html">variable shear modulus</a></td></tr>
+    <tr><td>see what is in each folder and file of the repository</td><td><a href="../../../html/folder_map.html">The folder map</a></td></tr>
     <tr><td>read a report</td><td><a href="report_guide.html">Reading report.html</a></td></tr>
     <tr><td>know how the result compares with PTHA18</td><td><a href="official.html">The official PTHA18 run</a>, <a href="data_provenance.html">data provenance</a>, <a href="validation.html">validation</a></td></tr>
     <tr><td>run a zone of my own, or change a setting</td><td><a href="zones.html">Zones you can run</a>, <a href="customise.html">Change a setting, re-run</a></td></tr>

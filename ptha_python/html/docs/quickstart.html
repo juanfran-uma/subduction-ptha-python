@@ -69,8 +69,9 @@ select, input[type=text], input[type=number] { width: 100%; padding: 7px 10px; b
   <p>Everything needed to go from an empty machine to a first run. Only the activation command of the virtual environment differs between systems.</p>
   <ol class="steps">
     <li><b>Get the code.</b> Clone the repository and go into it. This folder is the repository root, and every command in this guide is run from there.
-      <div class="code"><pre>git clone &lt;repository URL&gt;
-cd &lt;the cloned folder&gt;</pre></div>
+      <div class="code"><pre>git clone https://github.com/juanfran-uma/subduction-ptha-python
+cd subduction-ptha-python</pre></div>
+      If you received the project as a zip file or a shared folder instead, unzip it and open the terminal in the folder that holds <code>requirements.txt</code>.
       The folders that <code>generate.py</code> creates are listed in <code>.gitignore</code>, so a zone run never shows up in <code>git status</code> and is never committed by accident.</li>
     <li><b>Check Python.</b> The code was tested on <b>Python 3.11 and 3.13</b>; use 3.11 or newer. Older versions were not tested. <code>python --version</code> must print 3.11 or higher. On Windows with several versions installed, write <code>py -3.11</code> or <code>py -3.13</code> instead of <code>py</code> in the <code>venv</code> command below to pick one. On macOS and Linux the command may be <code>python3</code> until the environment below is active.</li>
     <li><b>Create a virtual environment and install the packages</b> of <code>requirements.txt</code> (numpy, scipy, pandas, matplotlib, shapely, geopandas, pyproj, netCDF4 and pillow; certifi, which step 4 uses, comes with pyproj).
@@ -109,7 +110,7 @@ pip install -r requirements.txt</pre></div></div>
   <h2 id="generate">1. Generate a folder</h2>
   <p>Name the region and the zone. The zone names are listed in <a href="zones.html">Zones you can run</a>, and the regions with <code>python ptha_python/list_regions.py</code>. <code>generate.py</code> reads only local files and takes a second or two.</p>
   <div class="code"><pre>python ptha_python/generate.py kermadec --zone kermadectonga2 --folder kermadectonga2</pre></div>
-  <p>The program prints the settings it chose, then writes the folder: twelve scripts in <code>kermadectonga2/steps/</code> (the step scripts 1 to 9, with 7b and 7c, and <code>step_total.py</code>), a <code>README.md</code> with the settings and literature values of the run, and <code>RUN.html</code>. If <code>--folder</code> is not given, the folder is named after the region, in lower case with other characters replaced by underscores. Every option is listed in <a href="reference.html#generate-options">Options, files, columns</a>; the recommended options for each zone are on <a href="recipes.html">Recipes</a>.</p>
+  <p>The program prints the settings it chose, then writes the folder: thirteen scripts in <code>kermadectonga2/steps/</code> (the step scripts 1 to 9, with 7b, 7c and 7d, and <code>step_total.py</code>), a <code>README.md</code> with the settings and literature values of the run, and <code>RUN.html</code>. If <code>--folder</code> is not given, the folder is named after the region, in lower case with other characters replaced by underscores. Every option is listed in <a href="reference.html#generate-options">Options, files, columns</a>; the recommended options for each zone are on <a href="recipes.html">Recipes</a>.</p>
   <p>All the options of <code>generate.py</code>. Only the region is required and every other option has a default. <code>--zone</code> is needed in practice whenever the region name matches more than one zone: <code>kermadec</code> alone stops with the choice between <code>kermadectonga</code> and <code>kermadectonga2</code>. The <a href="#builder">command builder</a> below writes the command for you, and <a href="reference.html#generate-options">Options, files, columns</a> describes each option in full.</p>
   <div class="tbl"><table>
     <tr><th>Argument</th><th>Needed?</th><th>Meaning</th><th>Default</th></tr>

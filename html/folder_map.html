@@ -1,0 +1,1080 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>subduction-ptha-python: what is in each folder</title>
+<style>
+:root{
+  --bg:#f6f8fb; --card:#ffffff; --ink:#1c2733; --muted:#5b6b7b; --line:#d5dde6;
+  --blue:#2f6fb5; --blue-bg:#e3eefa;
+  --orange:#c8641c; --orange-bg:#fdeede;
+  --green:#2e8b57; --green-bg:#e2f4ea;
+  --purple:#7a4fb0; --purple-bg:#efe8f8;
+  --teal:#1c7f86; --teal-bg:#dff2f3;
+  --gray:#6b7785; --gray-bg:#eceff3;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+main{max-width:1200px;margin:0 auto;padding:24px 20px 70px}
+h1{font-size:30px;margin:0 0 4px}
+h2{font-size:22px;margin:38px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+p{margin:8px 0}
+.sub{color:var(--muted);margin-bottom:18px}
+code{font:14px Consolas,"Cascadia Mono",monospace;background:var(--gray-bg);padding:1px 5px;border-radius:4px}
+pre{background:#f0f3f7;border:1px solid var(--line);padding:10px 12px;border-radius:8px;overflow-x:auto;font:14px/1.5 Consolas,"Cascadia Mono",monospace;margin:8px 0;white-space:pre-wrap;word-break:break-all}
+button{font:inherit;cursor:pointer}
+
+/* legend / roles */
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:14px;color:var(--ink)}
+.chip i{width:11px;height:11px;border-radius:3px;display:inline-block}
+button.chip:hover{background:var(--gray-bg)}
+button.chip.on{outline:2px solid var(--ink);outline-offset:1px}
+.r-you i{background:var(--green)} .r-edit i{background:var(--orange)} .r-auto i{background:var(--blue)}
+.r-data i{background:var(--purple)} .r-out i{background:var(--teal)} .r-doc i{background:var(--gray)}
+
+/* diagram */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto}
+.panel svg{width:100%;min-width:980px;height:auto;display:block}
+.node{cursor:pointer}
+.node rect.box{stroke-width:2;rx:10}
+.node:hover rect.box,.node:focus rect.box,.node.sel rect.box{stroke-width:4}
+.node:focus{outline:none}
+.node text{font-family:"Segoe UI",system-ui,sans-serif;pointer-events:none}
+.node .t{font-size:15px;font-weight:700;fill:#1c2733}
+.node .s{font-size:12.5px;fill:#41505f}
+.col{font:700 13px "Segoe UI",system-ui,sans-serif;fill:#5b6b7b;letter-spacing:.06em}
+.alabel{font:12.5px "Segoe UI",system-ui,sans-serif;fill:#41505f}
+.c-you rect.box{fill:var(--green-bg);stroke:var(--green)}
+.c-edit rect.box{fill:var(--orange-bg);stroke:var(--orange)}
+.c-auto rect.box{fill:var(--blue-bg);stroke:var(--blue)}
+.c-data rect.box{fill:var(--purple-bg);stroke:var(--purple)}
+.c-out rect.box{fill:var(--teal-bg);stroke:var(--teal)}
+.c-doc rect.box{fill:var(--gray-bg);stroke:var(--gray)}
+
+/* wishes */
+.wish{display:flex;flex-wrap:wrap;gap:8px}
+.wish button{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-size:14.5px;color:var(--ink)}
+.wish button:hover{background:var(--blue-bg);border-color:var(--blue)}
+
+/* explorer */
+.explorer{display:grid;grid-template-columns:minmax(340px,1fr) minmax(320px,1fr);gap:16px;align-items:start}
+@media(max-width:860px){.explorer{grid-template-columns:1fr}}
+.treebox{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.tools input{flex:1;min-width:160px;font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.tools button.small{padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:14px}
+.tools button.small:hover{background:var(--gray-bg)}
+ul.tree,ul.tree ul{list-style:none;margin:0;padding-left:20px}
+ul.tree{padding-left:0}
+ul.tree ul{border-left:1px dashed var(--line);margin-left:8px}
+.row{display:flex;align-items:center;gap:7px;padding:3px 8px;border-radius:7px;cursor:pointer;font:14.5px/1.35 Consolas,"Cascadia Mono",monospace}
+.row:hover{background:var(--gray-bg)}
+.row.sel{background:var(--blue-bg);outline:1px solid var(--blue)}
+.row .tw{width:14px;color:var(--muted);text-align:center;flex:none;font-size:11px}
+.row .dot{width:10px;height:10px;border-radius:3px;flex:none}
+.row .nm{font-weight:600}
+.row.dir .nm{color:var(--blue)}
+.row .hint{color:var(--muted);font:13px "Segoe UI",system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+li.hide{display:none}
+.d-you{background:var(--green)} .d-edit{background:var(--orange)} .d-auto{background:var(--blue)}
+.d-data{background:var(--purple)} .d-out{background:var(--teal)} .d-doc{background:var(--gray)}
+.empty{color:var(--muted);padding:10px;display:none}
+
+.detail{position:sticky;top:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;border-top-width:5px;max-height:calc(100vh - 24px);overflow-y:auto}
+.detail.c-you{border-top-color:var(--green)} .detail.c-edit{border-top-color:var(--orange)} .detail.c-auto{border-top-color:var(--blue)}
+.detail.c-data{border-top-color:var(--purple)} .detail.c-out{border-top-color:var(--teal)} .detail.c-doc{border-top-color:var(--gray)}
+.detail h3{margin:0 0 2px;font:700 19px Consolas,"Cascadia Mono",monospace;word-break:break-all}
+.detail .path{color:var(--muted);font-size:13px;margin-bottom:8px;word-break:break-all}
+.detail .tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;margin-right:6px}
+.tag.t-you{background:var(--green-bg);color:var(--green)} .tag.t-edit{background:var(--orange-bg);color:var(--orange)}
+.tag.t-auto{background:var(--blue-bg);color:var(--blue)} .tag.t-data{background:var(--purple-bg);color:var(--purple)}
+.tag.t-out{background:var(--teal-bg);color:var(--teal)} .tag.t-doc{background:var(--gray-bg);color:var(--gray)}
+.detail .what{font-size:17px;margin:10px 0 6px;font-weight:600}
+.detail dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}
+.detail dt{color:var(--muted)}
+.detail dd{margin:0}
+.kids{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.kids button{background:var(--gray-bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px;font:13px Consolas,"Cascadia Mono",monospace}
+.kids button:hover{background:var(--blue-bg);border-color:var(--blue)}
+
+/* steps strip */
+.strip{display:flex;flex-wrap:wrap;align-items:stretch;gap:0}
+.stage{flex:1 1 150px;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:10px 12px;margin:4px 0;cursor:pointer}
+.stage:hover{border-color:var(--blue)}
+.stage b{display:block;font:700 15px Consolas,"Cascadia Mono",monospace}
+.stage span{font-size:14px;color:var(--muted)}
+.stage.opt{border-style:dashed;background:var(--gray-bg)}
+.stage.req{background:var(--blue-bg);border-color:var(--blue)}
+.arrow{align-self:center;padding:0 6px;font-size:22px;color:var(--muted)}
+
+details.words{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:10px 0}
+details.words summary{cursor:pointer}
+/* examples inside the detail panel */
+.detail h4{margin:14px 0 4px;font:700 13px "Segoe UI",system-ui,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.detail .how{font-size:15px;margin:0}
+.detail figure{margin:8px 0 0}
+.detail figure img{width:100%;border:1px solid var(--line);border-radius:8px;display:block;background:#fff;cursor:zoom-in}
+.detail pre{max-height:240px}
+/* gallery */
+.note{background:var(--orange-bg);border:1px solid #efcfae;border-radius:8px;padding:8px 12px;font-size:14.5px;margin:8px 0 14px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.gcard{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.gcard img{width:100%;display:block;background:#fff;border-bottom:1px solid var(--line);cursor:zoom-in}
+.gcard .gb{padding:10px 14px 12px;display:flex;flex-direction:column;gap:5px;flex:1}
+.gcard h3{margin:0;font-size:16px}
+.gcard .by{font-size:13px;color:var(--muted)}
+.gcard p{margin:0;font-size:14.5px}
+.gcard button{align-self:flex-start;margin-top:auto;background:var(--gray-bg);border:1px solid var(--line);border-radius:6px;padding:3px 10px;font-size:13px}
+.gcard button:hover{background:var(--blue-bg);border-color:var(--blue)}
+.cmdbox{position:relative}
+.cmdbox pre{padding-right:70px}
+.cmdbox button.copy{position:absolute;top:8px;right:8px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:2px 10px;font-size:13px}
+.cmdbox button.copy:hover{background:var(--blue-bg);border-color:var(--blue)}
+.cmdbox button.copy.ok{background:var(--green-bg);border-color:var(--green)}
+.start{background:var(--card);border:2px solid var(--green);border-radius:10px;padding:6px 18px 14px}
+.start h3{margin:14px 0 2px;font-size:17px}
+.warn{background:var(--orange-bg);border:1px solid #efcfae;border-radius:8px;padding:8px 12px;font-size:14.5px;margin:10px 0}
+.anat{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:flex-start;margin:10px 0 4px}
+.tok{display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.tok code{font-size:15px;padding:5px 10px;border-radius:7px;border:2px solid var(--line);background:#fff}
+.tok small{font-size:12.5px;color:var(--muted);max-width:170px;line-height:1.25}
+.tok.t-must code{border-color:var(--orange);background:var(--orange-bg)}
+.tok.t-rec code{border-color:var(--blue);background:var(--blue-bg)}
+.tok.t-opt code{border-color:var(--gray);background:var(--gray-bg)}
+.tok.t-fix code{border-color:var(--green);background:var(--green-bg)}
+table.t{border-collapse:collapse;font-size:14.5px;width:100%;background:#fff;margin:8px 0}
+table.t th{background:var(--gray-bg);text-align:left}
+table.t th,table.t td{padding:6px 10px;border:1px solid var(--line);vertical-align:top}
+.zt{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+.zt table.t{margin:0}
+.zt tr.zrow{cursor:pointer}
+.zt tr.zrow:hover{background:var(--blue-bg)}
+.zt tr.zrow.sel{background:var(--blue-bg);outline:2px solid var(--blue);outline-offset:-2px}
+.zt th{position:sticky;top:0;z-index:1}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12.5px;font-weight:600}
+.pill.p2{background:var(--teal-bg);color:var(--teal)} .pill.p1{background:var(--purple-bg);color:var(--purple)}
+.pill.ret{background:var(--orange-bg);color:var(--orange)}
+#lb{position:fixed;inset:0;background:rgba(255,255,255,.96);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:20px}
+#lb img{max-width:100%;max-height:100%;border:1px solid var(--line);box-shadow:0 4px 24px rgba(0,0,0,.18);background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<h1>What is in each folder</h1>
+<p class="sub"><b>subduction-ptha-python</b>: a Python port of the rupture and rate part of rptha (PTHA18). From a SLAB2.0 or SLAB1.0 geometry it builds the earthquake sources on the plate interface, the logic tree of recurrence models and the exceedance rate of earthquakes per year. It stops at earthquake rates (no tsunami simulation). Click anything, in the diagram or in the tree, to see what it is, who uses it and when.</p>
+
+<p class="sub" style="margin-top:-6px">Jump to:
+<a href="#picture">1 Picture</a> | <a href="#explore">3 Explore</a> | <a href="#install">6 Install and first run</a> | <a href="#fill">7 Fill in generate.py</a> | <a href="#rerun">8 Edited the JSON</a>.
+The guide: <a href="../ptha_python/html/docs/getting_started.html">Start here</a>, <a href="../ptha_python/html/docs/index.html">guide home</a>, <a href="../ptha_python/html/docs/concepts.html">PTHA in plain words</a>, <a href="../ptha_python/html/docs/glossary.html">glossary</a>.</p>
+
+<details class="words" open>
+<summary><b>New to the words? Eight terms used on this page</b></summary>
+<table class="t">
+<tr><td><b>SLAB2.0, SLAB1.0</b></td><td>USGS models of the depth of the sinking plate, that is, of the fault surface the earthquakes happen on.</td></tr>
+<tr><td><b>PTHA18, rptha</b></td><td>PTHA18 is the 2018 Australian probabilistic tsunami hazard assessment. rptha is its R package. This project follows its method in Python.</td></tr>
+<tr><td><b>Unit source</b></td><td>One cell (about 50 x 50 km) of the fault surface: the smallest piece that can slip. The <b>mesh</b> is the whole grid of them.</td></tr>
+<tr><td><b>Mw</b></td><td>Moment magnitude, the size of an earthquake.</td></tr>
+<tr><td><b>GCMT</b></td><td>The Global CMT catalogue of earthquakes since 1976. It tells the code how often large earthquakes really happened.</td></tr>
+<tr><td><b>Logic tree</b></td><td>Many alternative models of how often earthquakes occur, each with a weight. The result is their weighted combination, so it carries uncertainty.</td></tr>
+<tr><td><b>Exceedance rate</b></td><td>The main result: how many earthquakes per year reach at least a given magnitude. One over the rate is the return period.</td></tr>
+<tr><td><b>HS, VAUS</b></td><td>Variants of the slip inside a rupture (optional step 7b). You can ignore them at first.</td></tr>
+</table>
+<p style="color:var(--muted);font-size:14px;margin:4px 0 0">Every term of the guide is in the <a href="../ptha_python/html/docs/glossary.html">glossary</a>.</p>
+</details>
+
+<div class="legend" id="legend"></div>
+
+<!-- ===================== 1. DIAGRAM ===================== -->
+<h2 id="picture">1. The repository in one picture</h2>
+<p>Read it from left to right: public data goes in, you run <code>generate.py</code> to create a zone folder, the step scripts (1 to 9, plus optional extras) call the engine, and the answer ends up as CSV files and a <code>report.html</code>.</p>
+<div class="panel">
+<svg id="diagram" viewBox="0 0 1200 460" role="img" aria-label="Diagram of the repository folders and how data flows between them">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b7b"/></marker>
+  </defs>
+
+  <text class="col" x="20" y="28">INGREDIENTS</text>
+  <text class="col" x="262" y="28">YOU RUN</text>
+  <text class="col" x="520" y="28">ZONE FOLDER (made for you)</text>
+  <text class="col" x="770" y="28">ENGINE</text>
+  <text class="col" x="1000" y="28">RESULTS</text>
+
+  <!-- arrows (drawn first, under the boxes) -->
+  <g stroke="#5b6b7b" stroke-width="2.2" fill="none" marker-end="url(#ah)">
+    <path d="M210,92 L236,92 L236,170 L262,170"/>
+    <path d="M210,187 L262,187"/>
+    <path d="M210,282 L236,282 L236,205 L262,205"/>
+    <path d="M452,187 L520,187"/>
+    <path d="M452,282 L520,282"/>
+    <path d="M710,232 L770,232"/>
+    <path d="M960,185 L1000,185"/>
+    <path d="M960,282 L1000,282"/>
+  </g>
+  <path d="M357,130 L357,150" stroke="#5b6b7b" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#ah)"/>
+  <text class="alabel" x="366" y="145">fills in</text>
+  <text class="alabel" x="466" y="180">writes</text>
+  <text class="alabel" x="468" y="276">runs</text>
+  <text class="alabel" x="722" y="206">steps</text><text class="alabel" x="722" y="220">call</text>
+
+  <!-- col 1 -->
+  <g class="node c-data" tabindex="0" data-id="data"><rect class="box" x="20" y="55" width="190" height="75"/><text class="t" x="34" y="82">ptha_python/data/</text><text class="s" x="34" y="102">SLAB2 rasters, Bird</text><text class="s" x="34" y="118">tables, slip weights</text></g>
+  <g class="node c-edit" tabindex="0" data-id="inputs_meshes"><rect class="box" x="20" y="150" width="190" height="75"/><text class="t" x="34" y="177">inputs_meshes/</text><text class="s" x="34" y="197">optional: your own</text><text class="s" x="34" y="213">quadrilateral mesh</text></g>
+  <g class="node c-data" tabindex="0" data-id="rptha"><rect class="box" x="20" y="245" width="190" height="75"/><text class="t" x="34" y="272">rptha/ + official_</text><text class="s" x="34" y="292">ptha_data/ : zone table;</text><text class="s" x="34" y="308">step 8: PTHA18 inputs (R)</text></g>
+
+  <!-- col 2 -->
+  <g class="node c-you" tabindex="0" data-id="list_regions.py"><rect class="box" x="262" y="340" width="190" height="75"/><text class="t" x="276" y="367">list_regions.py</text><text class="s" x="276" y="387">COMMAND 0 (optional)</text><text class="s" x="276" y="403">look up names first</text></g>
+  <g class="node c-you" tabindex="0" data-id="generate.py"><rect class="box" x="262" y="150" width="190" height="75"/><text class="t" x="276" y="177">generate.py</text><text class="s" x="276" y="197">COMMAND 1</text><text class="s" x="276" y="213">builds the zone folder</text></g>
+  <g class="node c-you" tabindex="0" data-id="step_total.py"><rect class="box" x="262" y="245" width="190" height="75"/><text class="t" x="276" y="272">step_total.py</text><text class="s" x="276" y="292">COMMAND 2</text><text class="s" x="276" y="308">runs steps 1 to 9</text></g>
+  <g class="node c-auto" tabindex="0" data-id="templates"><rect class="box" x="262" y="55" width="190" height="75"/><text class="t" x="276" y="82">templates/</text><text class="s" x="276" y="102">step scripts with {{...}}</text><text class="s" x="276" y="118">that generate.py fills in</text></g>
+
+  <!-- col 3 -->
+  <g class="node c-data" tabindex="0" data-id="zone"><rect class="box" x="520" y="120" width="190" height="215"/><text class="t" x="534" y="148">&lt;folder&gt;/</text><text class="s" x="534" y="170">one folder per zone,</text><text class="s" x="534" y="186">example: calabria2/</text>
+    <text class="s" x="534" y="214">steps/ : the step scripts</text><text class="s" x="534" y="232">inputs/ : input JSON</text><text class="s" x="534" y="250">data/ : mesh, GCMT,</text><text class="s" x="534" y="266">   convergence</text>
+    <text class="s" x="534" y="294">never overwritten:</text><text class="s" x="534" y="310">a suffix _2 is added</text></g>
+
+  <!-- col 4 -->
+  <g class="node c-auto" tabindex="0" data-id="engine"><rect class="box" x="770" y="120" width="190" height="215"/><text class="t" x="784" y="148">pyptha/ + lib/</text><text class="s" x="784" y="170">the maths:</text><text class="s" x="784" y="186">mesh, scaling,</text>
+    <text class="s" x="784" y="202">ruptures, rates,</text><text class="s" x="784" y="218">slip, rigidity</text>
+    <text class="s" x="784" y="246">logic_tree/ : the driver</text><text class="s" x="784" y="262">that steps 7, 7c, 8 call</text>
+    <text class="s" x="784" y="294">a full run takes</text><text class="s" x="784" y="310">a few minutes</text></g>
+
+  <!-- col 5 -->
+  <g class="node c-out" tabindex="0" data-id="report.html"><rect class="box" x="1000" y="140" width="180" height="90"/><text class="t" x="1014" y="168">report.html</text><text class="s" x="1014" y="188">one page, all steps,</text><text class="s" x="1014" y="204">figures + rate curve</text><text class="s" x="1014" y="220">(step 9)</text></g>
+  <g class="node c-out" tabindex="0" data-id="outputs"><rect class="box" x="1000" y="245" width="180" height="75"/><text class="t" x="1014" y="272">outputs/ + mesh/</text><text class="s" x="1014" y="292">CSV rates, figures,</text><text class="s" x="1014" y="308">mesh_3d.html</text></g>
+
+  <!-- docs row -->
+  <text class="col" x="520" y="400">READ ME / COMPARE WITH</text>
+  <g class="node c-doc" tabindex="0" data-id="README.md"><rect class="box" x="520" y="410" width="130" height="32"/><text class="t" x="534" y="431" style="font-size:14px">README.md</text></g>
+  <g class="node c-doc" tabindex="0" data-id="docs"><rect class="box" x="662" y="410" width="130" height="32"/><text class="t" x="676" y="431" style="font-size:14px">html/docs/</text></g>
+  <g class="node c-out" tabindex="0" data-id="examples"><rect class="box" x="804" y="410" width="130" height="32"/><text class="t" x="818" y="431" style="font-size:14px">examples/</text></g>
+  <g class="node c-auto" tabindex="0" data-id="validation"><rect class="box" x="946" y="410" width="130" height="32"/><text class="t" x="960" y="431" style="font-size:14px">validation/</text></g>
+</svg>
+</div>
+<p style="color:var(--muted);font-size:14px">The colours say how you deal with each thing: green is something you run, orange something you may edit, blue runs by itself, purple is data, teal is a result, gray is documentation. These colours say what you do with each thing, so they are not the colours of the guide, which paints the pipeline stages (geometry, plate speed, earthquakes, engine). <code>rptha/</code> holds the zone table that <code>generate.py</code> reads; <code>ptha_python/data/</code> is read by <code>generate.py</code> (one plate table) and by the steps when they run (SLAB rasters, plate tables). On a narrow screen, scroll the picture sideways.</p>
+
+<!-- ===================== 2. WISHES ===================== -->
+<h2>2. I want to ... (shortcuts)</h2>
+<div class="wish" id="wish"></div>
+
+<!-- ===================== 3. EXPLORER ===================== -->
+<h2 id="explore">3. Explore every folder and file</h2>
+<div class="explorer">
+  <div class="treebox">
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search a name or a word (mesh, gcmt, logic tree, R ...)" aria-label="Search">
+      <button class="small" id="expandAll">Expand all</button>
+      <button class="small" id="collapseAll">Collapse</button>
+    </div>
+    <div class="legend" id="filters" style="margin:0 0 8px"></div>
+    <ul class="tree" id="tree"></ul>
+    <div class="empty" id="empty">Nothing matches.</div>
+  </div>
+  <div class="detail c-doc" id="detail"></div>
+</div>
+
+<!-- ===================== 4. STEPS ===================== -->
+<h2>4. The steps, in order</h2>
+<p><code>step_total.py</code> runs them one after the other. Steps 1 to 9 are the nine numbered steps; 7b, 7c and 7d are lettered extras and step 8 is optional too, so the strip below has 12 boxes. Solid blue steps are required (the run stops if one fails). Dashed gray steps are optional (a failure is reported and the run goes on). Step 7d exists only in the template: the calabria2 example predates it, but a folder you generate now has it. Click a box to see its script in the tree.</p>
+<div class="strip" id="steps"></div>
+<p style="color:var(--muted);font-size:14px">Useful flags of <code>step_total.py</code>: <code>--skip-official</code> (no step 8, so no R needed), <code>--skip-hs</code> (no 7b, 7c, 7d), <code>--auto-clip</code> (re-run with the mesh cut where step 3 found another plate boundary).</p>
+
+<!-- ===================== 5. GALLERY ===================== -->
+<h2>5. What comes out: real examples</h2>
+<div class="note">These figures come from the finished example <code>examples/new_zones/calabria2</code> (Calabrian arc, a zone PTHA18 never modelled), except the segmentation figure, which is from <code>cascadia</code>. Click a picture to enlarge it.</div>
+<div class="gallery" id="gallery"></div>
+
+<!-- ===================== 6. INSTALL AND FIRST RUN ===================== -->
+<h2 id="install">6. Install and first run (copy and paste)</h2>
+<div class="start">
+<div class="warn"><b>Every command is run from the repository root</b>, the folder that contains <code>requirements.txt</code> and <code>ptha_python/</code> (the one <code>git clone https://github.com/juanfran-uma/subduction-ptha-python</code> creates). Running <code>pip install -r requirements.txt</code> from the folder above it fails with "No such file or directory", because the file is one folder deeper. The first line of each block below goes to the right folder: change that path to where you put the repository. Needs Python 3.11 or newer.</div>
+
+<h3>PowerShell (the terminal of VS Code)</h3>
+<pre class="copyable" id="ps_block">cd C:\path\to\subduction-ptha-python
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python ptha_python/list_regions.py</pre>
+<p style="color:var(--muted);font-size:14px">If PowerShell refuses to run <code>Activate.ps1</code> ("running scripts is disabled"), type <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> once and activate again. When the environment is active, the prompt starts with <code>(.venv)</code>.</p>
+
+<h3>cmd.exe (the old black "Command Prompt")</h3>
+<pre class="copyable" id="cmd_block">cd /d C:\path\to\subduction-ptha-python
+py -m venv .venv
+.venv\Scripts\activate.bat
+pip install -r requirements.txt
+python ptha_python/list_regions.py</pre>
+<p style="color:var(--muted);font-size:14px">In cmd, <code>Activate.ps1</code> does nothing useful: use <code>activate.bat</code>.</p>
+
+<h3>macOS and Linux</h3>
+<pre class="copyable" id="unix_block">cd /path/to/subduction-ptha-python
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python ptha_python/list_regions.py</pre>
+
+<h3>Then: your first zone (a few minutes, needs internet for step 4)</h3>
+<p style="color:var(--muted);font-size:14px">The guide and the README use Kermadec-Tonga as the first run. This page uses Calabria instead, because the finished copy of that run is the one this map shows in <code>examples/new_zones/calabria2/</code>. Both work the same way and take a few minutes (2 to 5 in the reference runs of the guide, up to about 13 on a slower machine). Step 4 downloads the GCMT earthquake catalogue (about 30 MB), so the first run needs a network connection.</p>
+<pre class="copyable" id="run_block">python ptha_python/generate.py calabria --zone calabria2 --folder calabria2 --ptha false --rupture-size local
+python calabria2/steps/step_total.py --skip-official</pre>
+<p>When it ends, open the report: <code>start calabria2\report.html</code> (cmd and PowerShell; <code>open</code> on macOS, <code>xdg-open</code> on Linux), or double-click the file. Your folder is <code>calabria2/</code> at the repository root, not the one inside <code>examples/</code>. The result to compare with is in <code>examples/new_zones/calabria2/</code>.</p>
+<p>Not sure what to put in the <code>generate.py</code> command (region, zone, folder, flags)? Go to <a href="#fill">section 7</a>. Edited the input JSON and wondering what to run next? Go to <a href="#rerun">section 8</a>.</p>
+<p style="color:var(--muted);font-size:14px">Every new terminal needs the environment activated again (the <code>.venv\Scripts\...</code> line), and a <code>cd</code> to the repository root.</p>
+</div>
+
+<!-- ===================== 7. GENERATE ===================== -->
+<h2 id="fill">7. How do I fill in <code>generate.py</code>?</h2>
+<p>This is the command that creates a zone folder. Every word of it comes from somewhere you can look up:</p>
+<pre class="copyable">python ptha_python/generate.py calabria --zone calabria2 --folder calabria2 --ptha false --rupture-size local</pre>
+<div class="anat">
+  <div class="tok t-fix"><code>python ptha_python/generate.py</code><small>always the same</small></div>
+  <div class="tok t-must"><code>calabria</code><small>REQUIRED. The SLAB region (which raster to read)</small></div>
+  <div class="tok t-rec"><code>--zone calabria2</code><small>The zone (which literature values). Write it whenever in doubt</small></div>
+  <div class="tok t-rec"><code>--folder calabria2</code><small>Any name you like for the new folder</small></div>
+  <div class="tok t-opt"><code>--ptha false</code><small>Option (this value is already the default)</small></div>
+  <div class="tok t-opt"><code>--rupture-size local</code><small>Option: changes how the result is computed</small></div>
+</div>
+<p style="color:var(--muted);font-size:14px">Orange = you must give it. Blue = you should give it. Gray = optional flags, each with a default.</p>
+
+<h3>What goes in each place, and where to look it up</h3>
+<table class="t">
+<tr><th>Part</th><th>What to write</th><th>Where to find the valid values</th><th>If you leave it out</th></tr>
+<tr><td><b>Region</b><br>(first word after <code>generate.py</code>, no <code>--</code>)</td><td>A SLAB region, by its 3-letter prefix (<code>cal</code>, <code>ker</code>, <code>cas</code>) or by part of its title (<code>calabria</code>, <code>kermadec</code>). The prefix always works. Names with spaces need quotes: <code>'south america'</code>.</td><td><code>python ptha_python/list_regions.py</code> prints the 27 regions and their prefixes. Or the zone table below, column "Region".</td><td>Error: it is required. If it matches no region you get "no SLAB2.0 region matches", and a zone name like <code>antilles2</code> is not a region.</td></tr>
+<tr><td><code>--zone</code></td><td>One of the 36 zone names, spelled exactly (the odd spelling <code>ryuku</code> is PTHA18's, not <code>ryukyu</code>). A trailing <code>2</code> means SLAB2.0, no <code>2</code> means SLAB1.0.</td><td>The zone table below, <a href="../ptha_python/html/docs/zones.html"><code>ptha_python/html/docs/zones.html</code></a>, or the keys of <code>ZONE_TO_BERRYMAN_SEGMENTS</code> in <code>ptha_python/lib/berryman_params.py</code>.</td><td>It is guessed from the region name, but only when exactly one zone matches (<code>cascadia</code> works). <code>kermadec</code> alone stops and lists <code>kermadectonga</code> and <code>kermadectonga2</code>. <code>caribbean</code> or <code>vanuatu</code> alone find nothing.</td></tr>
+<tr><td><code>--folder</code></td><td>Any path, relative to the repository root. It can be nested: <code>--folder runs/calabria2</code>.</td><td>It is your choice.</td><td>The region name in lower case. If the folder already exists, <code>_2</code> is added (<code>calabria2_2</code>): nothing is ever overwritten. Use the same name in the next command: <code>python calabria2/steps/step_total.py</code>.</td></tr>
+<tr><td><code>--ptha</code></td><td><code>false</code> (default) or <code>true</code>.</td><td><code>true</code> needs a zone PTHA18 modelled (51 zones). <code>false</code> uses public data only.</td><td><code>false</code>.</td></tr>
+<tr><td>Other flags</td><td>See the flag table below.</td><td><code>python ptha_python/generate.py --help</code></td><td>Their defaults.</td></tr>
+</table>
+
+<h3>Where do I see all the flags?</h3>
+<ol>
+<li><b>In the terminal</b>, always up to date (copy it):
+<pre class="copyable">python ptha_python/generate.py --help</pre></li>
+<li><b>In the README</b>, section "Options of <code>generate.py</code>", with the default of each flag.</li>
+<li><b>In the guide</b>, <a href="../ptha_python/html/docs/reference.html"><code>ptha_python/html/docs/reference.html</code></a> (every option, file and column) and, for the mesh flags, <a href="../ptha_python/html/docs/discretizer.html"><code>discretizer.html</code></a>, <a href="../ptha_python/html/docs/cell_size.html"><code>cell_size.html</code></a>, <a href="../ptha_python/html/docs/mesh_file.html"><code>mesh_file.html</code></a>, <a href="../ptha_python/html/docs/segmentation.html"><code>segmentation.html</code></a>, <a href="../ptha_python/html/docs/rupture_size.html"><code>rupture_size.html</code></a>, <a href="../ptha_python/html/docs/variable_mu.html"><code>variable_mu.html</code></a> and <a href="../ptha_python/html/docs/convergence_sources.html"><code>convergence_sources.html</code></a>. Worked commands for several zones are in <code>recipes.html</code>.</li>
+</ol>
+<table class="t">
+<tr><th>Flag</th><th>Values</th><th>Default</th><th>What it does</th></tr>
+<tr><td><code>--zone</code></td><td>a zone name</td><td>guessed from the region</td><td>The PTHA18 zone name. With <code>--ptha false</code>, a zone listed in <code>lib/berryman_params.py</code>.</td></tr>
+<tr><td><code>--folder</code></td><td>a path</td><td>the region name in lower case</td><td>The folder to create.</td></tr>
+<tr><td><code>--id</code></td><td>a ScienceBase item id</td><td>from the region</td><td>Only when the region name is ambiguous.</td></tr>
+<tr><td><code>--ptha</code></td><td><code>true</code> | <code>false</code></td><td><code>false</code></td><td><code>true</code> lets the steps read PTHA18's own cell width, scaling and row count.</td></tr>
+<tr><td><code>--discretizer</code></td><td><code>optimal</code> | <code>lm</code> | <code>mid</code></td><td><code>optimal</code></td><td>How the contours become unit sources.</td></tr>
+<tr><td><code>--columns</code></td><td><code>trench</code> | <code>average</code> | <code>trench-edited</code> | <code>average-edited</code></td><td><code>trench</code></td><td>How many unit sources along strike.</td></tr>
+<tr><td><code>--cell-size</code></td><td><code>mean</code> | <code>strasser</code></td><td><code>mean</code></td><td><code>mean</code>: about 50 x 50 km. <code>strasser</code>: no cell larger than the smallest rupture divided by <code>--cell-k</code>.</td></tr>
+<tr><td><code>--cell-k</code></td><td>a number</td><td><code>1.5</code></td><td>Only with <code>--cell-size strasser</code>.</td></tr>
+<tr><td><code>--clip</code></td><td><code>LON_MIN,LON_MAX,LAT_MIN,LAT_MAX</code></td><td>none</td><td>Use only that window of the SLAB raster (for example <code>--clip 297,307,5,18.5</code>).</td></tr>
+<tr><td><code>--mesh-file</code></td><td>a path</td><td>none</td><td>Use an external quadrilateral mesh instead of SLAB.</td></tr>
+<tr><td><code>--mesh-depth-units</code></td><td><code>auto</code> | <code>m</code> | <code>km</code></td><td><code>auto</code></td><td>Depth units of <code>--mesh-file</code>.</td></tr>
+<tr><td><code>--variable-mu</code></td><td><code>on</code> | <code>off</code></td><td><code>off</code></td><td><code>on</code> also runs step 7c (depth-dependent rigidity).</td></tr>
+<tr><td><code>--rupture-size</code></td><td><code>rptha</code> | <code>local</code></td><td><code>rptha</code></td><td><code>local</code> sizes each rupture from the real area of the cells where it sits (not PTHA18's rule).</td></tr>
+<tr><td><code>--convergence</code></td><td><code>bird</code> | <code>bird-griffin</code></td><td><code>bird</code></td><td>The plate-boundary table of step 3.</td></tr>
+<tr><td><code>--segmented</code></td><td><code>true</code> | <code>false</code></td><td><code>false</code></td><td><code>true</code> also runs the zone as along-strike segments (LEVEL 0).</td></tr>
+<tr><td><code>--segment-boundaries</code></td><td><code>berryman</code> | <code>bird</code></td><td><code>berryman</code></td><td>Where segments end. Only with <code>--segmented true</code>.</td></tr>
+</table>
+<p style="color:var(--muted);font-size:14px">Flags can go in any order, after the region. An option you pass is written into the folder: it cannot be changed later in place (see section 8). To try another option, run <code>generate.py</code> again with a new <code>--folder</code>.</p>
+
+<h3>Pick a zone, get its command</h3>
+<p>Click a row. The command below is filled in for you (region prefix, zone and folder). Add any extra flags from the table above at the end of the first line.</p>
+<div class="tools"><input id="zq" type="search" placeholder="Filter: kermadec, SLAB2.0, retired, Sumatra ..." aria-label="Filter zones"></div>
+<div class="zt"><table class="t" id="ztab"><thead><tr><th>Zone (<code>--zone</code>)</th><th>Region (first word)</th><th>SLAB</th><th>PTHA18</th><th>Notes</th></tr></thead><tbody></tbody></table></div>
+<div id="zout" style="margin-top:10px"></div>
+<p style="color:var(--muted);font-size:14px">The table is copied from <a href="../ptha_python/html/docs/zones.html"><code>ptha_python/html/docs/zones.html</code></a> (36 zones, for the default <code>--ptha false</code>). Every row was tested with the command this page builds, and the folder was created for all of them. "Accepted" means the folder was created, not that the whole run works: some regions need a manual download or extra flags, as the notes say.</p>
+
+<h3>The usual mistakes</h3>
+<ul>
+<li><b>Running it from the wrong folder.</b> Run it from the repository root (see section 6).</li>
+<li><b>A zone name as the region.</b> <code>generate.py antilles2</code> fails with "no SLAB2.0 region matches". Write <code>generate.py caribbean --zone antilles2</code>. (A zone name that contains a region title, like <code>calabria2</code> or <code>cascadia</code>, does work as the first word.)</li>
+<li><b>A region that holds several zones, without <code>--zone</code>.</b> <code>kermadec</code> and <code>hellenic</code> stop and list the choices: add <code>--zone kermadectonga2</code>.</li>
+<li><b>A misspelled zone.</b> <code>--zone ryukyu</code> is accepted by <code>generate.py</code>, which only prints a note, but step 1 stops later ("no Berryman et al. (2015) segment mapping"). The right spelling is <code>ryuku</code>.</li>
+<li><b>A spaced name without quotes.</b> Write <code>'south america'</code> or use the prefix <code>sam</code>.</li>
+<li><b>Expecting the folder to be replaced.</b> An existing folder is never overwritten: you get <code>NAME_2</code>, and the commands you copied for <code>NAME</code> then run the old one.</li>
+</ul>
+
+<h2 id="rerun">8. You edited the input JSON: what to do next</h2>
+<p>This section uses the <code>calabria2</code> folder you made in section 6. Step 6 (the script <code>step6_write_input.py</code>) writes <code>calabria2/inputs/input_calabria2_scratch.json</code> once, and step 7 runs whatever it holds. To change the logic tree (for example the b value range <code>rates.b_anchor</code>, the coupling prior <code>rates.coupling</code>, the magnitudes <code>events.Mmin</code> and <code>events.Mmax</code>, or the observed events), edit that file and then re-run <b>step 7 and every step that depends on it</b>. You do not need to start again from step 1. Run everything from the repository root with the environment active (section 6).</p>
+<div class="start" style="border-color:var(--blue)">
+<h3>1. Keep the old results first (step 7 deletes them)</h3>
+<p>Step 7 replaces the whole <code>outputs/</code> folder, so copy it if you want to compare before and after.</p>
+<pre class="copyable">Copy-Item -Recurse calabria2\outputs outputs_calabria2_before</pre>
+<p style="color:var(--muted);font-size:14px">That line is for PowerShell. In cmd.exe use:</p>
+<pre class="copyable">xcopy /E /I calabria2\outputs outputs_calabria2_before</pre>
+
+<h3>2. Edit the JSON and save it</h3>
+<p>Open <code>calabria2/inputs/input_calabria2_scratch.json</code> in VS Code. For example, change the b value range (min, preferred, max):</p>
+<pre>"b_anchor": [0.7, 0.95, 1.2]      before
+"b_anchor": [0.8, 1.0, 1.2]       after</pre>
+<p>The file must stay valid JSON (commas between items, no comma after the last one, double quotes). Keys that begin with an underscore are only notes. If the syntax is broken (for example a comma after the last item), step 7 stops with a <code>JSONDecodeError</code> that gives the line and column, and your old <code>outputs/</code> is left untouched. But step 7 does <b>not</b> check that the values make sense: a reversed range <code>[1.2, 1.0, 0.8]</code> is accepted and replaces <code>outputs/</code> with meaningless results. Keep the copy from point 1, and check the numbers. The keys you will change most are listed in <a href="../ptha_python/html/docs/customise.html"><code>ptha_python/html/docs/customise.html</code></a> and <a href="../ptha_python/html/docs/input_json.html"><code>input_json.html</code></a>.</p>
+
+<h3>3. Re-run step 7 and what comes after it</h3>
+<pre class="copyable">python calabria2/steps/step7_run.py
+python calabria2/steps/step7b_stochastic_slip.py
+python calabria2/steps/step7d_export_nc.py
+python calabria2/steps/step9_report.py</pre>
+<ul>
+<li><b>step7_run.py</b>: the logic tree and the rates, from the edited JSON. This is the step that uses your change.</li>
+<li><b>step7b_stochastic_slip.py</b>: needed again because step 7 deleted its files. Skip it only if you do not want the HS and VAUS section in the report.</li>
+<li><b>step7c_variable_mu.py</b>: add it after 7b, but only if the folder was made with <code>--variable-mu on</code> (cascadia and kermadectonga2 were). calabria2 was not, so it would be skipped.</li>
+<li><b>step7d_export_nc.py</b>: the HS scenarios as a netCDF table. It only exists in folders generated with the current version, and needs 7b (and 7c) first.</li>
+<li><b>step9_report.py</b>: rebuilds <code>report.html</code> and <code>outputs/exports/</code> from the new results. Without it the report still shows the old numbers.</li>
+<li><b>Not needed</b>: steps 1 to 6 (geometry, mesh, convergence, earthquakes) did not change, and step 8 (the PTHA18 official run) does not read your edit.</li>
+</ul>
+<div class="warn"><b>Do not run</b> <code>step6_write_input.py --force</code> or <code>step_total.py --auto-clip</code> now: both rebuild the JSON and throw your edit away. A plain <code>step_total.py --skip-official</code> also works (it keeps your edited JSON, because step 6 never overwrites an existing one), but it repeats steps 1 to 6 for no reason (a full run takes several minutes). Keep a copy of your edited JSON, for example next to the original.</div>
+
+<h3>4. Compare with what you had</h3>
+<pre class="copyable">python -c "import pandas as pd; a=pd.read_csv('outputs_calabria2_before/rate_curves.csv'); b=pd.read_csv('calabria2/outputs/rate_curves.csv'); print(pd.DataFrame({'Mw':a.Mw.round(2),'before':a.exceedance_rate_unsegmented,'after':b.exceedance_rate_unsegmented}).iloc[::10].to_string(index=False))"</pre>
+<p>For Calabria, steps 7, 7b, 7d and 9 together took about one minute (about 20 s, 12 s, 22 s and 4 s). The command prints the exceedance rate per year every 0.1 magnitude units, before and after your edit; with the b range change above, the rate at Mw 8.0 went from 0.001578 to 0.001498. Open <code>calabria2/report.html</code> (<code>start calabria2\report.html</code>) to see the new curves and the logic-tree fan.</p>
+
+<h3>What if I change something other than the JSON?</h3>
+<table style="border-collapse:collapse;font-size:14.5px;width:100%;background:#fff">
+<tr style="background:var(--gray-bg);text-align:left"><th style="padding:6px 10px;border:1px solid var(--line)">I changed</th><th style="padding:6px 10px;border:1px solid var(--line)">Re-run</th></tr>
+<tr><td style="padding:6px 10px;border:1px solid var(--line)">Only the JSON (this section)</td><td style="padding:6px 10px;border:1px solid var(--line)">7, 7b, (7c), (7d), 9</td></tr>
+<tr><td style="padding:6px 10px;border:1px solid var(--line)">The convergence (<code>CONVERGENCE_OVERRIDE_MM_PER_YR</code> in step 3)</td><td style="padding:6px 10px;border:1px solid var(--line)">3, then <code>step6_write_input.py --force</code>, then 7, 7b, (7c), (7d), 9. The <code>--force</code> rebuilds the JSON, so your other hand edits of it are lost.</td></tr>
+<tr><td style="padding:6px 10px;border:1px solid var(--line)">The mesh size (<code>DESIRED_WIDTH_KM</code> in step 2)</td><td style="padding:6px 10px;border:1px solid var(--line)">2, 3, 5, then <code>step6_write_input.py --force</code>, then 7, 7b, (7c), (7d), 9</td></tr>
+<tr><td style="padding:6px 10px;border:1px solid var(--line)">The GCMT window or the earthquake selection (steps 4, 5, 6)</td><td style="padding:6px 10px;border:1px solid var(--line)">4 and 5 (or just 5), then <code>step6_write_input.py --force</code>, then 7, 7b, (7c), (7d), 9</td></tr>
+<tr><td style="padding:6px 10px;border:1px solid var(--line)">An option of <code>generate.py</code> (for example <code>--cell-size</code>, <code>--segmented</code>)</td><td style="padding:6px 10px;border:1px solid var(--line)">Nothing in place: run <code>generate.py</code> again with a new <code>--folder</code> (an existing folder is never overwritten) and <code>step_total.py</code> on it</td></tr>
+</table>
+<p style="color:var(--muted);font-size:14px">Parentheses mean "only if the folder uses it". The full list is in <a href="../ptha_python/html/docs/customise.html"><code>ptha_python/html/docs/customise.html</code></a>.</p>
+</div>
+
+<div id="lb"><img alt=""></div>
+</main>
+
+<script>
+/* ------------------------------------------------------------------
+   DATA. One entry per folder or file.
+   role: you (you run it) | edit (you may edit it) | auto (runs by itself)
+         data (input data) | out (a result) | doc (documentation)
+   ------------------------------------------------------------------ */
+var ROLES = {
+  you:  'You run it',
+  edit: 'You may edit it',
+  auto: 'Runs by itself',
+  data: 'Data',
+  out:  'Result',
+  doc:  'Documentation'
+};
+
+var DOCS = 'ptha_python/html/docs';
+
+var TREE = {
+  name:'subduction-ptha-python', dir:true, role:'doc',
+  what:'The whole repository: the package, the public data it uses, the documentation, four finished examples and this page.',
+  when:'Every command is run from this folder (the repository root), the one that git clone creates.',
+  children:[
+    {name:'README.md', role:'doc', what:'The front page: what the project is, quick start, the options of generate.py, the external mesh recipe, what needs the network and the credits.', when:'Read it first.'},
+    {name:'requirements.txt', role:'data', what:'Python packages: numpy, scipy, pandas, matplotlib, shapely, geopandas, pyproj, netCDF4, pillow, certifi. The versions are minimums, not exact versions.',
+      when:'Needs Python 3.11 or newer. A newer release can change the last digits of the results. The file is in the repository root, so cd there first (see section 6).', cmd:'cd C:\\path\\to\\subduction-ptha-python\npy -m venv .venv\n.venv\\Scripts\\Activate.ps1\npip install -r requirements.txt', alt:'cd /d C:\\path\\to\\subduction-ptha-python\npy -m venv .venv\n.venv\\Scripts\\activate.bat\npip install -r requirements.txt'},
+    {name:'LICENSE', role:'doc', what:'BSD 3-Clause licence of this code. rptha has its own LICENSE inside rptha/.'},
+    {name:'.venv', dir:true, role:'data', what:'Your private Python installation, created by the venv command of section 6. It is not part of the repository (git ignores it). If it breaks, delete it and create it again.', when:'Activate it in every new terminal.'},
+    {name:'<your-folder>', dir:true, role:'out', what:'The folder that generate.py creates at the repository root, named by --folder (calabria2 in the commands of section 6). git ignores it. It has the same layout as examples/new_zones/calabria2/, which is a finished copy: open that one in this tree to see what yours will contain.', when:'One per run. An existing folder is never overwritten: you get NAME_2.'},
+
+    {name:'ptha_python', dir:true, role:'you', what:'The package. It holds the two commands you run (generate.py and list_regions.py) and everything they call: the engine, the step templates, the shared data, the documentation and the validation.',
+      when:'You only run generate.py and list_regions.py from here. The rest is called by the step scripts.',
+      children:[
+        {name:'README.md', role:'doc', what:'Package reference: layout, the table of the nine steps with what each reads and writes, the flags of the scripts, and how a zone folder is organised.', when:'Read it when you want to know which file a step writes.'},
+        {name:'generate.py', role:'you', what:'COMMAND 1. Reads the options, resolves the SLAB region and the zone, and writes the zone folder: the step scripts (from templates/), RUN.html and README.md.',
+          when:'Once per zone and per set of options. If the folder exists, it adds a suffix (_2, _3), so nothing is overwritten. What to write for the region, --zone, --folder and the flags: see section 7 of this page.',
+          cmd:'python ptha_python/generate.py kermadec --zone kermadectonga2 --folder kermadectonga2\npython ptha_python/generate.py --help',
+          uses:'templates/, lib/, data/, rptha/ (zone parameters table)', makes:'<folder>/ with steps/ (including step_total.py), README.md, RUN.html'},
+        {name:'list_regions.py', role:'you', what:'COMMAND 0. Prints the 27 SLAB2.0 regions with their ids and prefixes, the SLAB1.0 zones and the zone names you can use.',
+          when:'Before generate.py, to find the name of your zone.', cmd:'python ptha_python/list_regions.py'},
+
+        {name:'lib', dir:true, role:'auto', what:'Helpers used by the steps: zone parameters, SLAB contours, plate convergence, segmentation, mesh figures and exports.',
+          when:'Imported by the step scripts. You edit berryman_params.py only to add a new zone.',
+          children:[
+            {name:'berryman_params.py', role:'edit', what:'Per-zone literature values: segment end points, seismogenic cutoff, coupling, b values, largest magnitude, trench ends, and the list of zones you can run.',
+              when:'Edit it to add a zone that is not in the list (a new zone needs these values for --ptha false). Source: Berryman et al. (2015), Table 3.1.'},
+            {name:'slab2_catalog.py', role:'auto', what:'The 27 SLAB2.0 regions with their ScienceBase ids and prefixes, and the matching of a region or zone name.', when:'Used by generate.py and list_regions.py.'},
+            {name:'slab_contours.py', role:'auto', what:'Turns the SLAB depth raster into contours of depth below the trench, cut at the ends of the zone.', when:'Step 1.'},
+            {name:'official_geometry_params.py', role:'auto', what:'Chooses the SLAB product from the zone name, finds the cached raster, downloads SLAB1.0, and with --ptha true reads PTHA18 per-zone width, scaling relation and mesh table.', when:'Steps 1 and 2.'},
+            {name:'bird_convergence.py', role:'auto', what:'Matches each along-strike column to the nearest convergent step of the plate-boundary table, area-weights the convergence, and detects a mesh that runs past its plate boundary.', when:'Step 3.'},
+            {name:'segmentation.py', role:'auto', what:'The LEVEL 0 segment boundaries, from Berryman end points or from the Bird plate pairs; also PTHA18 own segments for step 8 and the validation.', when:'Only with --segmented true, and in step 8.'},
+            {name:'plot_meshes.py', role:'auto', what:'The mesh figures of steps 2 and 9 and the mesh CSV export. Run alone, it draws a folder mesh next to the PTHA18 one.'},
+            {name:'export_mesh.py', role:'you', what:'Writes the mesh/ folder (mesh.dat, mesh_cell_corners.csv, unit_source_grid.npy, mesh_3d.html). Step 3 calls it; you can also run it on existing examples.', cmd:'python ptha_python/lib/export_mesh.py --all examples', makes:'<folder>/mesh/'},
+            {name:'mesh_page.py', role:'auto', what:'Builds mesh_3d.html (the 3D page of the mesh) from templates/mesh_3d.html.tmpl.'},
+            {name:'hs_official_compare.py', role:'auto', what:'Compares step 7b slip fields with the PTHA18 published HS and VAUS catalogues, and downloads them.', when:'Step 8 with --download-hs.'}
+          ]},
+
+        {name:'pyptha', dir:true, role:'auto', what:'The engine: scaling relations, unit sources, ruptures, Gutenberg-Richter rates, the logic tree, slip fields and variable rigidity. Most modules are ports of a named rptha R file.',
+          when:'Called by the steps and by logic_tree/run_logic_tree.py. See code_map.html for the R file behind each module.',
+          children:[
+            {name:'contour_discretisation.py', role:'auto', what:'Places the unit sources on the contours: down-dip lines, orthogonality, the optimiser, and the optimal, lm, mid and strasser meshers.', when:'Step 2. Port of downdip_3d_lines_on_source.R.'},
+            {name:'unit_sources.py', role:'auto', what:'Summary statistics of each unit source: centre, strike, dip, length, width, area, depth.', when:'Step 2 and later. Port of unit_sources.R.'},
+            {name:'mesh_edit.py', role:'auto', what:'The -edited column rules: redesigns cells that misread the dip. Not used by default.', when:'Only with --columns trench-edited or average-edited.'},
+            {name:'mesh_file.py', role:'auto', what:'Reads an external quadrilateral mesh into the grid layout of the pipeline.', when:'Only with --mesh-file.'},
+            {name:'grid_cache.py', role:'auto', what:'Saves the mesh in step 2 with a fingerprint and reloads it in steps 7 and 9, so all of them use one mesh.'},
+            {name:'scaling.py', role:'auto', what:'Rupture scaling: moment and magnitude, rupture size, slip from magnitude and area (Strasser et al., 2010; Allen and Hayes, 2017).', when:'Port of rupture_scaling.R.'},
+            {name:'events.py', role:'auto', what:'The uniform-slip ruptures (FAUS) of each magnitude on the mesh. With --rupture-size local, the per-placement block and the q weight of overlapping ruptures.', when:'Port of rupture_events.R.'},
+            {name:'rates.py', role:'auto', what:'Conditional probability of each rupture, the Gutenberg-Richter rate curves, the parameter grid and the LEVEL 3 Bayesian update.', when:'Port of rupture_probabilities.R and single_source_rate_computation.R.'},
+            {name:'logic_tree.py', role:'auto', what:'LEVEL 0 (segments), 3 (observed-earthquake update), 4 (edge correction) and 5 (percentiles across segments).'},
+            {name:'moment_balance.py', role:'auto', what:'The moment balance: slip each scenario releases, the fit of the edge multiplier, the coupling prior, the parameter grids and the dip factor.'},
+            {name:'stochastic_slip.py', role:'auto', what:'Heterogeneous slip fields with a target spectrum (the SNCF method of Davies et al., 2015).', when:'Step 7b.'},
+            {name:'hs_vaus_rates.py', role:'auto', what:'Rates of heterogeneous-slip (HS) and variable-area (VAUS) scenarios, shared from their uniform-slip parents.', when:'Step 7b. Reads data/ptha18_peak_slip_quantile_weights.csv.'},
+            {name:'variable_mu.py', role:'auto', what:'Rigidity that grows with depth, and the relabelled magnitude of each scenario.', when:'Step 7c.'},
+            {name:'okada.py', role:'auto', what:'Okada (1985) surface deformation of rectangular faults. No step calls it: this package does not go on to compute tsunamis.'},
+            {name:'__init__.py', role:'auto', what:'The package: imports the modules and states which rptha files they port.'},
+            {name:'examples', dir:true, role:'you', what:'Three short scripts that use the engine directly, without the steps.',
+              children:[
+                {name:'new_zone.py', role:'you', what:'Ruptures and rates for an idealised planar zone.', cmd:'python ptha_python/pyptha/examples/new_zone.py'},
+                {name:'single_source_rate_computation.py', role:'you', what:'Python equivalent of single_source_rate_computation.R.', cmd:'python ptha_python/pyptha/examples/single_source_rate_computation.py'},
+                {name:'stochastic_slip_ruptures.py', role:'you', what:'Heterogeneous slip for a new zone.', cmd:'python ptha_python/pyptha/examples/stochastic_slip_ruptures.py'}
+              ]}
+          ]},
+
+        {name:'logic_tree', dir:true, role:'auto', what:'The logic-tree driver that steps 7, 7c and 8 call.',
+          children:[
+            {name:'run_logic_tree.py', role:'auto', what:'Reads one input JSON, builds the branches, and writes the CSV outputs and figures of a zone.', when:'Called by step 7 (and 7c, 8). Port of the PTHA18 driver compute_rates_all_sources.R.', uses:'inputs/input_<zone>_scratch.json', makes:'outputs/'},
+            {name:'gr_curve_and_convergence.py', role:'you', what:'A standalone summary of four official runs: a figure and a table of rates at Mw 7.5, 8 and 9. Not used by the steps.'}
+          ]},
+
+        {name:'templates', dir:true, role:'auto', what:'The step scripts, the report and RUN.html as templates with {{...}} placeholders. generate.py fills them in and writes the result into the zone folder (mesh_3d.html.tmpl is the exception, see below).',
+          when:'Edit a template only if you want every future zone folder to change. To change one zone, edit the copy in that folder (steps/).',
+          children:[
+            {name:'step1_fetch_slab2.py.tmpl', role:'auto', what:'STEP 1. Finds or downloads the SLAB raster, finds the trench, writes the contours, a figure and a JSON summary.'},
+            {name:'step2_build_grid.py.tmpl', role:'auto', what:'STEP 2. Cuts the contours into unit sources, prints the mesh checks and saves the grid.'},
+            {name:'step3_convergence.py.tmpl', role:'auto', what:'STEP 3. Convergence of each column, the plate-boundary check, and the mesh/ export.'},
+            {name:'step4_fetch_gcmt.py.tmpl', role:'auto', what:'STEP 4. Downloads and parses the Global CMT catalogue (NDK files).', when:'Needs the network the first time.'},
+            {name:'step5_subset_gcmt.py.tmpl', role:'auto', what:'STEP 5. Selects the earthquakes of the zone (window 1976-01-01 to 2017-03-01).'},
+            {name:'step6_write_input.py.tmpl', role:'auto', what:'STEP 6. Gathers steps 1 to 5 and the literature values into one input JSON.'},
+            {name:'step7_run.py.tmpl', role:'auto', what:'STEP 7. Runs the engine on the input JSON and writes outputs/.'},
+            {name:'step7b_stochastic_slip.py.tmpl', role:'auto', what:'STEP 7b (optional). Heterogeneous-slip (HS) and variable-area (VAUS) fields and their rates.'},
+            {name:'step7c_variable_mu.py.tmpl', role:'auto', what:'STEP 7c (optional). Rates with a variable shear modulus next to the constant one.', when:'Only runs for a folder made with --variable-mu on.'},
+            {name:'step7d_export_nc.py.tmpl', role:'auto', what:'STEP 7d (optional). Writes the HS scenarios as one netCDF table laid out like PTHA18, in outputs/nc/. It only reshapes what 7, 7b and 7c wrote.', when:'After 7b (and 7c). It is not in the nine-step table of the README, but step_total.py runs it as optional.'},
+            {name:'step8_official.py.tmpl', role:'auto', what:'STEP 8 (optional). Runs PTHA18 own input through the same engine and writes outputs_official/.', when:'Needs R with rptha and a 1.34 GB download. Only for zones PTHA18 modelled.'},
+            {name:'step9_report.py.tmpl', role:'auto', what:'STEP 9. Reads everything, draws the figures, writes outputs/exports/ and report.html.'},
+            {name:'step_total.py.tmpl', role:'auto', what:'The runner: runs the steps in order and records the run in RUN.html.'},
+            {name:'RUN.html.tmpl', role:'auto', what:'The page that lists the commands of a folder and its steps.'},
+            {name:'mesh_3d.html.tmpl', role:'auto', what:'The 3D page of the mesh (plotly, loaded from the internet).', when:'Used by lib/mesh_page.py, not filled in by generate.py.'}
+          ]},
+
+        {name:'data', dir:true, role:'data', what:'Public inputs shipped with the package, so most runs download little.',
+          children:[
+            {name:'slab2', dir:true, role:'data', what:'Eight cached SLAB2.0 depth rasters: cal, car, hel, ker, mak, png, puy, sum.', when:'Step 1 looks here before downloading. There is no SLAB1.0 cache (an empty slab1/ folder is created on demand): zone names not ending in 2, like cascadia, always download their raster the first time.'},
+            {name:'bird', dir:true, role:'data', what:'Plate-boundary tables used by step 3: PB2002_steps.dat.txt.zip (Bird, 2003), bird_griffin_traces_table.csv.zip, ptha18_convergence_sources.csv, and a README.txt.', when:'Chosen with --convergence bird or bird-griffin.'},
+            {name:'ptha18_peak_slip_quantile_weights.csv', role:'data', what:'Peak-slip quantile weights of the HS and VAUS rates, recovered from PTHA18 results because PTHA18 did not publish them.', when:'Read by hs_vaus_rates.py (step 7b).'}
+          ]},
+
+        {name:'validation', dir:true, role:'you', what:'Checks of the Python code against the files PTHA18 published. They are checks, not part of a run.',
+          when:'Run them when you change the engine. The first run downloads PTHA18 files from NCI. See validation.html.',
+          children:[
+            {name:'validate_against_ptha18.py', role:'you', what:'The main check: mesh, engine, events, gcmt, segmentation, berryman_segments, official_segments and events_segmented. Without arguments it runs all of them; the gcmt check is skipped unless you pass --ndk.', when:'The first run downloads PTHA18 files from NCI.', cmd:'python ptha_python/validation/validate_against_ptha18.py\npython ptha_python/validation/validate_against_ptha18.py mesh engine events\npython ptha_python/validation/validate_against_ptha18.py gcmt --ndk examples/new_zones/calabria2/data/gcmt'},
+            {name:'validate_variable_mu.py', role:'you', what:'The check of step 7c (variable rigidity).'},
+            {name:'validate_mesh_file.py', role:'you', what:'The check of the --mesh-file option.'},
+            {name:'validate_weight_with_nonzero_rate.py', role:'you', what:'Check of the peak-slip weights against scenarios with non-zero rate.'},
+            {name:'recover_peak_slip_weights.py', role:'you', what:'Recovers the peak-slip quantile weights table that hs_vaus_rates.py reads.'},
+            {name:'compare_hs_nc.py', role:'you', what:'Compares the HS netCDF of step 7d with the PTHA18 one.'},
+            {name:'ptha18_reference', dir:true, role:'data', what:'PTHA18 contour shapefiles (SOURCEZONE_CONTOURS), unit-source grids and unit-source tables that the checks read.'}
+          ]},
+
+        {name:'html', dir:true, role:'doc', what:'The guide, as web pages.',
+          children:[
+            {name:'docs', dir:true, role:'doc', what:'31 pages, a shared stylesheet and menu (assets/) and figures (img/). Open index.html or getting_started.html in a browser (GitHub shows them as source code).',
+              when:'Start at getting_started.html if you are new, index.html for everything else.',
+              children:[
+                {name:'getting_started.html', role:'doc', what:'Start here: from an empty computer to an open report, one small step at a time.'},
+                {name:'index.html', role:'doc', what:'Home of the guide: the method, the nine steps, the options, the report and the troubleshooting.'},
+                {name:'quickstart.html', role:'doc', what:'Three steps: generate a folder, run it, open the report.'},
+                {name:'concepts.html', role:'doc', what:'PTHA in plain words: how often does a tsunami of a given size reach a coast?'},
+                {name:'pipeline.html', role:'doc', what:'The nine steps (plus 7b, 7c and 7d) in their fixed order.'},
+                {name:'step1.html', role:'doc', what:'1. Contours from SLAB.'},
+                {name:'clean_ends.html', role:'doc', what:'1. Clean ends: how a crooked end of the zone is cut along a straight line.'},
+                {name:'step2.html', role:'doc', what:'2. The mesh.'},
+                {name:'discretizer.html', role:'doc', what:'2. optimal, lm and mid: how the contours become cells (option --discretizer).'},
+                {name:'cell_size.html', role:'doc', what:'Cell size (strasser): the option that stops cells being much larger than the smallest rupture.'},
+                {name:'mesh_file.html', role:'doc', what:'Your own mesh: use an external quadrilateral mesh instead of SLAB.'},
+                {name:'step3.html', role:'doc', what:'3. Plate convergence from Bird (2003).'},
+                {name:'convergence_sources.html', role:'doc', what:'3. Bird or Bird + Griffin, per zone.'},
+                {name:'seismicity.html', role:'doc', what:'4 and 5. The earthquake catalogue (Global CMT).'},
+                {name:'input_json.html', role:'doc', what:'6. The input file written by step 6.'},
+                {name:'engine.html', role:'doc', what:'7. Logic tree and rates.'},
+                {name:'rupture_size.html', role:'doc', what:'Rupture size: a scenario is a block of unit sources set by its magnitude.'},
+                {name:'segmentation.html', role:'doc', what:'Segmented vs unsegmented zones (LEVEL 0).'},
+                {name:'hs_vaus.html', role:'doc', what:'7b. Heterogeneous slip (HS) and variable-area slip (VAUS).'},
+                {name:'variable_mu.html', role:'doc', what:'7c. Variable shear modulus.'},
+                {name:'official.html', role:'doc', what:'8. The official PTHA18 run through the same engine.'},
+                {name:'report_guide.html', role:'doc', what:'Reading report.html.'},
+                {name:'zones.html', role:'doc', what:'Zones you can run.'},
+                {name:'recipes.html', role:'doc', what:'Recipes: one per zone, with the generate and run commands and the settings that matter.'},
+                {name:'customise.html', role:'doc', what:'Change a setting and re-run.'},
+                {name:'reference.html', role:'doc', what:'Options, files and columns: the single reference of the program.'},
+                {name:'code_map.html', role:'doc', what:'Every Python file of the package and the rptha R file it corresponds to.'},
+                {name:'data_provenance.html', role:'doc', what:'Where each piece of data comes from.'},
+                {name:'validation.html', role:'doc', what:'How the Python code is checked against PTHA18.'},
+                {name:'troubleshooting.html', role:'doc', what:'The messages a run can print, what they mean and what to do.'},
+                {name:'glossary.html', role:'doc', what:'Every technical term of the guide in plain words.'},
+                {name:'assets', dir:true, role:'doc', what:'style.css and nav.js shared by all the pages.'},
+                {name:'img', dir:true, role:'doc', what:'The figures used in the pages.'}
+              ]}
+          ]}
+      ]},
+
+    {name:'rptha', dir:true, role:'data', what:'Data copied from the rptha R package (GeoscienceAustralia/ptha, BSD 3-Clause): only the LICENSE and the table of PTHA18 per-zone parameters. The R code itself is not included.',
+      when:'Read by generate.py, list_regions.py, --ptha true, step 8 and the validation.',
+      children:[
+        {name:'LICENSE', role:'doc', what:'The rptha licence (Copyright 2015, Geoscience Australia).'},
+        {name:'R/examples/austptha_template/DATA/SOURCEZONE_PARAMETERS/sourcezone_parameters.csv', role:'data', what:'PTHA18 own per-zone parameter table.', hint:'PTHA18 per-zone table'}
+      ]},
+
+    {name:'official_ptha_data', dir:true, role:'auto', what:'Only for step 8: gets PTHA18 saved session and extracts the logic tree of one zone. Needs R with rptha.',
+      when:'Step 8 calls these. Skip them with --skip-official.',
+      children:[
+        {name:'fetch_official_inputs.py', role:'auto', what:'Downloads PTHA18 saved session (1.34 GB, once), calls R to extract the zone tree, and writes the input JSON that step 8 runs.'},
+        {name:'extract_official_tree.R', role:'auto', what:'Reads the logic-tree weights and the source parameters from the session.'}
+      ]},
+
+    {name:'inputs_meshes', dir:true, role:'edit', what:'Example external meshes for the --mesh-file option. Put your own mesh here.',
+      children:[
+        {name:'alaskaaleutians_quadrilateral_coors.dat', role:'edit', what:'An example mesh: one line per unit source, 12 numbers (four corners as lon lat depth, going round the cell).',
+          cmd:'python ptha_python/generate.py alaska --zone alaskaaleutians --folder alaskaaleutians --mesh-file inputs_meshes/alaskaaleutians_quadrilateral_coors.dat\npython alaskaaleutians/steps/step_total.py'},
+        {name:'README.md', role:'doc', what:'How the mesh file must be written.'}
+      ]},
+
+    {name:'examples', dir:true, role:'out', what:'Four finished runs, two around the Pacific and two in the Mediterranean, so you can run the same zone and compare your numbers.',
+      when:'Open each report.html in a browser, and mesh/mesh_3d.html for the mesh in 3D. Heavy files (GCMT catalogue, slip fields, branches CSV) are left out and are written again when you run the folder.',
+      children:[
+        {name:'README.md', role:'doc', what:'The four examples, the commands to reproduce them, how to compare, and the headline exceedance rates at Mw 7.5, 8.0, 8.5 and 9.0.'},
+        {name:'new_zones', dir:true, role:'out', what:'Zones PTHA18 never modelled, so there is no official run to compare with.',
+          children:[
+            {name:'hellenic2', dir:true, role:'out', what:'Hellenic arc, mesh 7 x 30. Same layout as calabria2.', cmd:'python ptha_python/generate.py hellenic --zone hellenic2 --folder hellenic2 --ptha false --rupture-size local\npython hellenic2/steps/step_total.py --skip-official'},
+            {name:'calabria2', dir:true, role:'out', what:'Calabrian arc, mesh 6 x 15. The zone folder shown in full below, as step_total.py wrote it. This copy predates step 7d, so a folder you generate now also has steps/step7d_export_nc.py. It is a finished copy kept to compare with, not the calabria2/ you create at the repository root.',
+              when:'Reproducing it from a fresh clone gave the same numbers (only line endings differ).',
+              cmd:'python ptha_python/generate.py calabria --zone calabria2 --folder calabria2 --ptha false --rupture-size local\npython calabria2/steps/step_total.py --skip-official',
+              children:[
+                {name:'README.md', role:'doc', what:'The zone own README, written by generate.py.'},
+                {name:'RUN.html', role:'doc', what:'The exact generate.py command and the steps of this folder.'},
+                {name:'report.html', role:'out', what:'The report (step 9): every step explained, the numbers it produced and the exceedance-rate curve. Only the map loads from the internet.', size:'1.7 MB'},
+                {name:'steps', dir:true, role:'auto', what:'The step scripts of this zone, filled in from templates/. Run them from the repository root, one at a time or all at once with step_total.py.',
+                  children:[
+                    {name:'step_total.py', role:'you', what:'COMMAND 2. Runs steps 1 to 9 in order and stops at the first required step that fails.', cmd:'python calabria2/steps/step_total.py --skip-official', makes:'everything below'},
+                    {name:'step1_fetch_slab2.py', role:'auto', what:'STEP 1. SLAB raster to depth contours.', uses:'SLAB raster (the zone folder data/slab2/ or data/slab1/, then ptha_python/data/; downloaded if in none)', makes:'inputs/geometry/*_slab2_contours.shp, data/step1_contours_info.json, figures/step1_trench_and_contours.png'},
+                    {name:'step2_build_grid.py', role:'auto', what:'STEP 2. Contours to unit sources (the mesh).', uses:'the contours (or the external mesh)', makes:'data/slab2/unit_source_grid.npy + .meta.json, figures/scratch_mesh_map.png'},
+                    {name:'step3_convergence.py', role:'auto', what:'STEP 3. Plate convergence of each column and the mesh/ export.', uses:'the mesh, data/bird/', makes:'data/convergence*.{txt,npy,json}, mesh/'},
+                    {name:'step4_fetch_gcmt.py', role:'auto', what:'STEP 4. Downloads the GCMT catalogue.', makes:'data/gcmt/*.ndk, gcmt_catalogue_1976_present.csv', when:'Needs the network the first time.'},
+                    {name:'step5_subset_gcmt.py', role:'auto', what:'STEP 5. Selects the earthquakes of the zone.', makes:'data/gcmt/<zone>_gcmt_subset.csv'},
+                    {name:'step6_write_input.py', role:'auto', what:'STEP 6. Writes the input JSON. Kept if it exists (use --force to rebuild).', makes:'inputs/input_<zone>_scratch.json', when:'Edit the JSON after this step if you want to change a literature value, then run step 7.'},
+                    {name:'step7_run.py', role:'auto', what:'STEP 7. The logic tree and the rates. Replaces outputs/ as a whole.', uses:'the input JSON', makes:'outputs/'},
+                    {name:'step7b_stochastic_slip.py', role:'auto', what:'STEP 7b (optional). HS and VAUS slip fields. Flags: --max-placements-per-mw N and --max-fields-per-mw N make it faster and less exact.', makes:'outputs/hs_slip_fields/, outputs/vaus_slip_fields/ (not in the repo)'},
+                    {name:'step7c_variable_mu.py', role:'auto', what:'STEP 7c (optional). Variable shear modulus. Use --force in a folder made with --variable-mu off.', makes:'inputs/..._variable_mu.json, *_variable_mu* files in outputs/'},
+                    {name:'step8_official.py', role:'auto', what:'STEP 8 (optional). PTHA18 official run. Fails with a message when R is missing. This folder has no outputs_official/ because Calabria is not a PTHA18 zone.'},
+                    {name:'step9_report.py', role:'auto', what:'STEP 9. The report and the CSV exports.', makes:'report.html, outputs/exports/, figures/'}
+                  ]},
+                {name:'inputs', dir:true, role:'edit', what:'The input JSON of the zone and the geometry it was built from.',
+                  children:[
+                    {name:'input_calabria2_scratch.json', role:'edit', what:'Everything step 7 needs: the mesh, convergence, earthquakes, and the literature values (cutoff, coupling, b values, largest magnitude). Edit it and re-run step 7 to change a setting.', when:'Step 6 never overwrites it unless you pass --force. After you edit it, re-run step 7 and the steps after it (see section 8 at the bottom of this page).'},
+                    {name:'geometry', dir:true, role:'data', what:'The SLAB contours as a shapefile (or the copied external mesh).'}
+                  ]},
+                {name:'data', dir:true, role:'data', what:'Intermediate data of steps 1 to 5.',
+                  children:[
+                    {name:'step1_contours_info.json', role:'data', what:'Summary of step 1: raster used, trench ends, ramp, cutoff below the trench.'},
+                    {name:'slab2', dir:true, role:'data', what:'The saved mesh: unit_source_grid.npy and unit_source_grid.meta.json. Steps 7 and 9 reload it from here.'},
+                    {name:'convergence.txt', role:'data', what:'The plate convergence of the zone (mm/yr).', size:'a few bytes'},
+                    {name:'convergence_per_cell.npy', role:'data', what:'Convergence of every cell.'},
+                    {name:'convergence_per_column.json', role:'data', what:'Convergence of every along-strike column.'},
+                    {name:'gcmt', dir:true, role:'data', what:'The GCMT files of steps 4 and 5. Only the subset CSV of the zone is kept in the repo; the rest (about 33 MB) is downloaded again.'}
+                  ]},
+                {name:'figures', dir:true, role:'out', what:'Mesh figures: step 1 draws the trench and contours, step 2 the mesh map, and step 9 the mesh map coloured by convergence and the mesh profile.'},
+                {name:'mesh', dir:true, role:'out', what:'The mesh as plain files, written by step 3.',
+                  children:[
+                    {name:'mesh.dat', role:'out', what:'One line per unit source, 12 numbers: four corners as lon lat depth. The same format --mesh-file reads.'},
+                    {name:'mesh_cell_corners.csv', role:'out', what:'The cell corners as a table.'},
+                    {name:'unit_source_grid.npy', role:'out', what:'The mesh as a NumPy array.'},
+                    {name:'mesh_3d.html', role:'out', what:'The mesh in 3D and in plan, with the SLAB contours and the L x W of every cell. Loads plotly from the internet.', size:'47 KB'}
+                  ]},
+                {name:'outputs', dir:true, role:'out', what:'The answer. Written by step 7 (and 7b, 7c, 7d), replaced as a whole each time step 7 runs. Only exports/ is written by step 9.',
+                  children:[
+                    {name:'rate_curves.csv', role:'out', what:'Exceedance rate per year against Mw (column exceedance_rate_unsegmented). THE headline result.', when:'For Calabria: 0.00700 per year at Mw 7.5 and 0.00158 at Mw 8.0.'},
+                    {name:'exceedance_rate_percentiles.csv', role:'out', what:'The same curve with its percentiles across the logic tree.'},
+                    {name:'scenario_rates_calabria2.csv', role:'out', what:'The rate of every rupture scenario.'},
+                    {name:'logic_tree_summary.csv', role:'out', what:'Level, item, value: the weights and choices of the logic tree.'},
+                    {name:'conditional_prob_calabria2.csv', role:'out', what:'Conditional probability of each rupture given its magnitude.'},
+                    {name:'integrated_slip_calabria2.csv', role:'out', what:'Integrated slip of the scenarios.'},
+                    {name:'segmentation.csv', role:'out', what:'The segments and their weights (LEVEL 0).'},
+                    {name:'exports', dir:true, role:'out', what:'The CSV files behind the report (written by step 9): convergence, convergence_profile, mesh_cells, posterior_mean_rate_curve.'},
+                    {name:'figures', dir:true, role:'out', what:'Branch fan, branch weights, geometry, moment balance, percentiles, representation curves, scenario rates and segmentation (see section 5).'}
+                  ]}
+              ]}
+          ]},
+        {name:'ptha18_compare', dir:true, role:'out', what:'Zones PTHA18 modelled. Each has an outputs_official/: PTHA18 own inputs through the same engine (step 8, needs R), so the report shows both results side by side.',
+          children:[
+            {name:'cascadia', dir:true, role:'out', what:'Cascadia, mesh 3 x 23. Same layout as calabria2 plus outputs_official/ and data/slab1/.', cmd:'python ptha_python/generate.py cascadia --zone cascadia --folder cascadia --ptha false --variable-mu on\npython cascadia/steps/step_total.py --skip-official'},
+            {name:'kermadectonga2', dir:true, role:'out', what:'Kermadec-Tonga, mesh 3 x 73, segmented, with variable shear modulus. Same layout as calabria2 plus outputs_official/.', cmd:'python ptha_python/generate.py kermadec --zone kermadectonga2 --folder kermadectonga2 --ptha false --variable-mu on --segmented true\npython kermadectonga2/steps/step_total.py --skip-official'}
+          ]}
+      ]},
+
+    {name:'html', dir:true, role:'doc', what:'This page and its figures (made for this map).',
+      children:[
+        {name:'folder_map.html', role:'doc', what:'This page: what is in each folder.'},
+        {name:'img', dir:true, role:'doc', what:'Figures copied from examples/new_zones/calabria2 (and one from cascadia) for the gallery.'}
+      ]}
+  ]
+};
+
+/* shortcuts */
+var WISHES = [
+  ['Install and check it works',                     'requirements.txt'],
+  ['Read the guide for beginners',                   DOCS + '/getting_started.html'],
+  ['Find the name of my zone',                       'ptha_python/list_regions.py'],
+  ['Create the folder of a zone',                    'ptha_python/generate.py'],
+  ['Run everything',                                 'examples/new_zones/calabria2/steps/step_total.py'],
+  ['Add a zone that is not in the list',             'ptha_python/lib/berryman_params.py'],
+  ['Use my own mesh',                                'inputs_meshes/alaskaaleutians_quadrilateral_coors.dat'],
+  ['Change a value of the logic tree and re-run',    'examples/new_zones/calabria2/inputs/input_calabria2_scratch.json'],
+  ['Get the exceedance rate curve',                  'examples/new_zones/calabria2/outputs/rate_curves.csv'],
+  ['See the report of a finished run',               'examples/new_zones/calabria2/report.html'],
+  ['See the mesh in 3D',                             'examples/new_zones/calabria2/mesh/mesh_3d.html'],
+  ['Compare with PTHA18',                            'examples/ptha18_compare'],
+  ['Check the code against PTHA18',                  'ptha_python/validation/validate_against_ptha18.py'],
+  ['Find which R file a module ports',               DOCS + '/code_map.html'],
+  ['Fix an error message',                           DOCS + '/troubleshooting.html']
+];
+
+/* the nine steps (and optional ones) */
+var ST = 'examples/new_zones/calabria2/steps/';
+var STEPS = [
+  ['step1', 'Contours from SLAB', 'req', ST + 'step1_fetch_slab2.py'],
+  ['step2', 'The mesh (unit sources)', 'req', ST + 'step2_build_grid.py'],
+  ['step3', 'Plate convergence', 'req', ST + 'step3_convergence.py'],
+  ['step4', 'Download GCMT', 'req', ST + 'step4_fetch_gcmt.py'],
+  ['step5', 'Select earthquakes', 'req', ST + 'step5_subset_gcmt.py'],
+  ['step6', 'Write the input JSON', 'req', ST + 'step6_write_input.py'],
+  ['step7', 'Logic tree and rates', 'req', ST + 'step7_run.py'],
+  ['step7b', 'HS and VAUS slip', 'opt', ST + 'step7b_stochastic_slip.py'],
+  ['step7c', 'Variable rigidity', 'opt', ST + 'step7c_variable_mu.py'],
+  ['step7d', 'HS table as netCDF (template only)', 'opt', 'ptha_python/templates/step7d_export_nc.py.tmpl'],
+  ['step8', 'PTHA18 official run (R)', 'opt', ST + 'step8_official.py'],
+  ['step9', 'Report', 'req', ST + 'step9_report.py']
+];
+
+/* ------------------------------------------------------------------ */
+var byPath = {};      // full path -> node
+var byId = {};        // diagram id -> path
+var liOf = {};        // full path -> <li>
+var selected = null;
+
+function index(node, parent){
+  node.path = parent ? parent.path + '/' + node.name : node.name;
+  node.parent = parent;
+  if(byPath[node.path]) console.error('duplicate path: ' + node.path);
+  byPath[node.path] = node;
+  (node.children || []).forEach(function(c){ index(c, node); });
+}
+index(TREE, null);
+
+/* diagram ids are short paths */
+byId = {
+  'data':'ptha_python/data', 'inputs_meshes':'inputs_meshes', 'rptha':'rptha',
+  'list_regions.py':'ptha_python/list_regions.py', 'generate.py':'ptha_python/generate.py',
+  'step_total.py':'examples/new_zones/calabria2/steps/step_total.py',
+  'templates':'ptha_python/templates', 'zone':'<your-folder>',
+  'engine':'ptha_python/pyptha', 'report.html':'examples/new_zones/calabria2/report.html',
+  'outputs':'examples/new_zones/calabria2/outputs', 'README.md':'README.md',
+  'docs':'ptha_python/html/docs', 'examples':'examples', 'validation':'ptha_python/validation'
+};
+Object.keys(byId).forEach(function(k){ byId[k] = TREE.name + '/' + byId[k]; });
+
+function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text !== undefined) e.textContent = text; return e; }
+
+/* legend + role filters */
+var activeRoles = {};
+(function(){
+  var lg = document.getElementById('legend');
+  var fl = document.getElementById('filters');
+  Object.keys(ROLES).forEach(function(r){
+    var c = el('span', 'chip r-' + r); c.appendChild(el('i')); c.appendChild(document.createTextNode(ROLES[r])); lg.appendChild(c);
+    var b = el('button', 'chip r-' + r); b.type = 'button'; b.appendChild(el('i')); b.appendChild(document.createTextNode(ROLES[r]));
+    b.onclick = function(){ activeRoles[r] = !activeRoles[r]; b.classList.toggle('on', !!activeRoles[r]); applyFilter(); };
+    fl.appendChild(b);
+  });
+})();
+
+/* tree */
+function build(node, ul){
+  var li = el('li'); liOf[node.path] = li;
+  var row = el('div', 'row' + (node.dir ? ' dir' : ''));
+  var tw = el('span', 'tw', node.children ? '▶' : ''); row.appendChild(tw);
+  row.appendChild(el('span', 'dot d-' + node.role));
+  row.appendChild(el('span', 'nm', node.name + (node.dir ? '/' : '')));
+  row.appendChild(el('span', 'hint', node.hint || node.what.split('. ')[0].replace(/\.$/, '')));
+  row.onclick = function(){ select(node.path, false); if(node.children && node !== TREE) toggle(node.path); };
+  li.appendChild(row);
+  node.row = row; node.tw = tw;
+  if(node.children){
+    var sub = el('ul'); sub.style.display = 'none'; node.sub = sub;
+    node.children.forEach(function(c){ build(c, sub); });
+    li.appendChild(sub);
+  }
+  ul.appendChild(li);
+}
+function setOpen(node, open){
+  if(!node.sub) return;
+  node.sub.style.display = open ? '' : 'none';
+  node.tw.textContent = open ? '▼' : '▶';
+}
+function isOpen(node){ return node.sub && node.sub.style.display !== 'none'; }
+function toggle(path){ var n = byPath[path]; setOpen(n, !isOpen(n)); }
+function openTo(path){ var n = byPath[path].parent; while(n){ setOpen(n, true); n = n.parent; } }
+build(TREE, document.getElementById('tree'));
+setOpen(TREE, true);
+
+/* copy buttons */
+function copyText(t, b){
+  function done(){ b.textContent = 'Copied'; b.classList.add('ok'); setTimeout(function(){ b.textContent = 'Copy'; b.classList.remove('ok'); }, 1400); }
+  function fallback(){ var ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(ta); }
+  if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(t).then(done, fallback); } else fallback();
+}
+function wrapCopy(pre){
+  var box = el('div', 'cmdbox'); pre.parentNode.insertBefore(box, pre); box.appendChild(pre);
+  var b = el('button', 'copy', 'Copy'); b.type = 'button'; b.onclick = function(e){ e.stopPropagation(); copyText(pre.textContent, b); }; box.appendChild(b);
+  return box;
+}
+function cmdbox(text){ var holder = el('div'); var pre = el('pre', '', text); holder.appendChild(pre); var box = wrapCopy(pre); return box; }
+document.querySelectorAll('pre.copyable').forEach(wrapCopy);
+
+/* detail panel */
+function clearFilters(){
+  document.getElementById('q').value = '';
+  Object.keys(activeRoles).forEach(function(r){ activeRoles[r] = false; });
+  document.querySelectorAll('#filters button').forEach(function(b){ b.classList.remove('on'); });
+  applyFilter();
+}
+function select(path, scroll){
+  var n = byPath[path]; if(!n){ console.error('no node: ' + path); return; }
+  if(scroll && liOf[path].classList.contains('hide')) clearFilters();
+  for(var a = n.parent; a; a = a.parent) if(liOf[a.path].classList.contains('hide')) { clearFilters(); break; }
+  if(selected) byPath[selected].row.classList.remove('sel');
+  selected = path; n.row.classList.add('sel');
+  openTo(path);
+  document.querySelectorAll('.node.sel').forEach(function(g){ g.classList.remove('sel'); });
+  document.querySelectorAll('.node').forEach(function(g){ if(byId[g.dataset.id] === path) g.classList.add('sel'); });
+  var d = document.getElementById('detail');
+  d.className = 'detail c-' + n.role;
+  d.innerHTML = '';
+  d.appendChild(el('h3', '', n.name + (n.dir ? '/' : '')));
+  d.appendChild(el('div', 'path', n.path === TREE.name ? 'repository root' : n.path.replace(TREE.name + '/', '')));
+  d.appendChild(el('span', 'tag t-' + n.role, ROLES[n.role]));
+  d.appendChild(el('span', 'tag t-doc', n.dir ? 'folder' : 'file'));
+  d.appendChild(el('div', 'what', n.what));
+  if(!n.dir && /\.html$/.test(n.name) && n.path !== TREE.name + '/html/folder_map.html'){
+    var op = el('p'), oa = el('a', '', 'Open this page'); oa.href = '../' + n.path.replace(TREE.name + '/', ''); oa.target = '_blank'; oa.rel = 'noopener'; op.appendChild(oa); d.appendChild(op);
+  }
+  var dl = el('dl');
+  function add(k, v){ if(!v) return; dl.appendChild(el('dt', '', k)); dl.appendChild(el('dd', '', v)); }
+  add('When / who', n.when); add('Uses', n.uses); add('Makes', n.makes); add('Size', n.size);
+  if(dl.children.length) d.appendChild(dl);
+  if(n.cmd){ d.appendChild(el('div', 'path', n.alt ? 'Command (PowerShell, from the repository root)' : 'Command (from the repository root, environment active)')); d.appendChild(cmdbox(n.cmd)); }
+  if(n.alt){ d.appendChild(el('div', 'path', 'Same in cmd.exe')); d.appendChild(cmdbox(n.alt)); }
+  if(n.how){ d.appendChild(el('h4', '', 'How it works')); d.appendChild(el('p', 'how', n.how)); }
+  if(n.img){
+    d.appendChild(el('h4', '', n.imgTitle || 'What it looks like (calabria2)'));
+    n.img.forEach(function(src){
+      var f = el('figure'), im = el('img'); im.src = src; im.alt = n.name; im.onclick = function(){ zoom(src); }; f.appendChild(im); d.appendChild(f);
+    });
+  }
+  if(n.example){ d.appendChild(el('h4', '', n.exampleTitle || 'Example')); d.appendChild(el('pre', '', n.example)); }
+  if(n.children){
+    d.appendChild(el('div', 'path', 'Inside (' + n.children.length + ')'));
+    var k = el('div', 'kids');
+    n.children.forEach(function(c){
+      var b = el('button', '', c.name + (c.dir ? '/' : '')); b.type = 'button';
+      b.onclick = function(){ select(c.path, true); }; k.appendChild(b);
+    });
+    d.appendChild(k);
+  }
+  if(scroll) n.row.scrollIntoView({block:'nearest', behavior:'smooth'});
+}
+
+/* search + filter */
+function roleOk(n){
+  var any = Object.keys(activeRoles).some(function(r){ return activeRoles[r]; });
+  return !any || !!activeRoles[n.role];
+}
+function textOk(n, q){
+  return !q || (n.name + ' ' + n.what + ' ' + (n.when || '') + ' ' + (n.makes || '') + ' ' + (n.uses || '') + ' ' + (n.hint || '') + ' ' + (n.cmd || '') + ' ' + (n.how || '')).toLowerCase().indexOf(q) >= 0;
+}
+function nameOk(n, q){ return n.name.toLowerCase().indexOf(q) >= 0; }
+function applyFilter(){
+  var q = document.getElementById('q').value.trim().toLowerCase();
+  var filtering = q || Object.keys(activeRoles).some(function(r){ return activeRoles[r]; });
+  var shown = 0;
+  function visit(n, forced){
+    var own = roleOk(n) && (textOk(n, q) || forced), any = false;
+    var next = forced || (!!q && n.dir && n !== TREE && nameOk(n, q));
+    (n.children || []).forEach(function(c){ if(visit(c, next)) any = true; });
+    var vis = own || any;
+    liOf[n.path].classList.toggle('hide', !vis);
+    if(filtering && any) setOpen(n, true);
+    if(vis) shown++;
+    return vis;
+  }
+  visit(TREE, false);
+  document.getElementById('empty').style.display = (filtering && shown === 0) ? 'block' : 'none';
+}
+document.getElementById('q').addEventListener('input', applyFilter);
+document.getElementById('expandAll').onclick = function(){ Object.keys(byPath).forEach(function(p){ setOpen(byPath[p], true); }); };
+document.getElementById('collapseAll').onclick = function(){ Object.keys(byPath).forEach(function(p){ setOpen(byPath[p], false); }); setOpen(TREE, true); };
+
+function goTree(path){ select(path, false); var r = byPath[path].row; r.scrollIntoView({block:'center', behavior:'smooth'}); }
+
+/* diagram clicks */
+document.querySelectorAll('.node').forEach(function(g){
+  function go(){ select(byId[g.dataset.id], true); document.getElementById('detail').scrollIntoView({block:'nearest', behavior:'smooth'}); }
+  g.addEventListener('click', go);
+  g.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } });
+});
+
+/* shortcuts */
+(function(){
+  var w = document.getElementById('wish');
+  WISHES.forEach(function(x){
+    var b = el('button', '', x[0]); b.type = 'button';
+    b.onclick = function(){ goTree(TREE.name + '/' + x[1]); };
+    w.appendChild(b);
+  });
+})();
+
+
+/* generate.py helper: zone table and command builder */
+var ZONES = [["alaskaaleutians", "Alaska (alu)", "alu", "SLAB1.0", "yes", ""], ["antilles2", "Caribbean (car)", "car", "SLAB2.0", "no", "the region covers more than the Lesser Antilles: pass --clip 297,307,5,18.5"], ["calabria", "Calabria (cal)", "cal", "SLAB1.0", "no", "cut at Berryman's end points (automatic); the USGS address has no SLAB1.0 grid for cal, so step 1 cannot download one"], ["calabria2", "Calabria (cal)", "cal", "SLAB2.0", "no", "cut at Berryman's end points (automatic)"], ["cascadia", "Cascadia (cas)", "cas", "SLAB1.0", "yes", ""], ["cyprus2", "Hellenic Arc (hel)", "hel", "SLAB2.0", "no", "cut at Berryman's end points (automatic); the Hellenic Arc raster spans 13 to 40 E and 27 to 44 N, which holds both end points of the zone"], ["hellenic2", "Hellenic Arc (hel)", "hel", "SLAB2.0", "no", "cut at Berryman's end points (automatic)"], ["hellenic_east2", "Hellenic Arc (hel)", "hel", "SLAB2.0", "no", "cut at Berryman's end points (automatic)"], ["hellenic_west2", "Hellenic Arc (hel)", "hel", "SLAB2.0", "no", "cut at Berryman's end points (automatic)"], ["hjort", "none: the Puysegur raster (puy) has no data inside the zone (54.9 to 59.5 S)", "puy", "SLAB1.0", "yes", "use --mesh-file"], ["izumariana", "Izu-Bonin (izu)", "izu", "SLAB1.0", "yes", ""], ["kermadectonga", "Kermadec (ker)", "ker", "SLAB1.0", "retired (weight 0)", "retired, step 8 stops: kermadectonga2 is its successor"], ["kermadectonga2", "Kermadec (ker)", "ker", "SLAB2.0", "yes", ""], ["kurilsjapan", "Kamchatka-Kuril Islands-Japan (kur)", "kur", "SLAB1.0", "yes", ""], ["makran", "Makran (mak)", "mak", "SLAB1.0", "retired (weight 0)", "the USGS address has no SLAB1.0 grid for mak, so step 1 cannot download one; retired, step 8 stops: makran2 is its successor"], ["makran2", "Makran (mak)", "mak", "SLAB2.0", "yes", ""], ["manokwari", "New Guinea (png), which has data in only 59 of the 470 cells of the zone's bounding box", "png", "SLAB1.0", "yes", "the USGS address has no SLAB1.0 grid for png, so step 1 cannot download one"], ["manus", "New Guinea (png), which has data in only 293 of the 9,009 cells of the zone's bounding box", "png", "SLAB1.0", "yes", "the USGS address has no SLAB1.0 grid for png, so step 1 cannot download one"], ["mexico", "Central America (cam)", "cam", "SLAB1.0", "yes", "the USGS address has no SLAB1.0 grid for cam, so step 1 cannot download one"], ["newguinea", "New Guinea (png)", "png", "SLAB1.0", "retired (weight 0)", "the USGS address has no SLAB1.0 grid for png, so step 1 cannot download one; retired, step 8 stops: newguinea2 is its successor"], ["newguinea2", "New Guinea (png)", "png", "SLAB2.0", "yes", ""], ["newhebrides", "Vanuatu (van)", "van", "SLAB1.0", "retired (weight 0)", "retired, step 8 stops: newhebrides2 is its successor"], ["newhebrides2", "Vanuatu (van)", "van", "SLAB2.0", "yes", ""], ["philippine", "Philippines (phi)", "phi", "SLAB1.0", "yes", ""], ["puysegur", "Puysegur (puy)", "puy", "SLAB1.0", "retired (weight 0)", "the USGS address has no SLAB1.0 grid for puy, so step 1 cannot download one; retired, step 8 stops: puysegur2 is its successor"], ["puysegur2", "Puysegur (puy)", "puy", "SLAB2.0", "yes", ""], ["ryuku", "Ryukyu (ryu)", "ryu", "SLAB1.0", "yes", ""], ["sandwich", "Scotia Sea (sco)", "sco", "SLAB1.0", "yes", ""], ["sangihe", "not verified: Sumatra-Java (sum) has no data there", "sum", "SLAB1.0", "yes", ""], ["solomon", "Solomon Islands (sol)", "sol", "SLAB1.0", "retired (weight 0)", "retired, step 8 stops: solomon2 is its successor"], ["solomon2", "Solomon Islands (sol)", "sol", "SLAB2.0", "yes", ""], ["southamerica", "South America (sam)", "sam", "SLAB1.0", "yes", ""], ["sunda", "Sumatra-Java (sum)", "sum", "SLAB1.0", "retired (weight 0)", "retired, step 8 stops: sunda2 is its successor"], ["sunda2", "Sumatra-Java (sum)", "sum", "SLAB2.0", "yes", ""], ["timor", "Sumatra-Java (sum)", "sum", "SLAB1.0", "retired (weight 0)", "retired, step 8 stops; the SLAB1.0 sum raster ends at 124 E, the zone reaches 130.5 E"], ["timortrough", "Sumatra-Java (sum)", "sum", "SLAB1.0", "yes", "the SLAB1.0 sum raster ends at 124 E, the zone reaches 130.5 E"]];
+(function(){
+  var tb = document.querySelector('#ztab tbody'), out = document.getElementById('zout'), selRow = null;
+  function show(z){
+    var name = z[0], pre = z[2], notes = z[5], ptha = z[4];
+    out.innerHTML = '';
+    if(!pre){
+      out.appendChild(el('div', 'warn', name + ' has no SLAB data to cut from. Build its mesh yourself and pass it with --mesh-file (see inputs_meshes/ and the external mesh recipe in the README).'));
+      return;
+    }
+    var cmd = 'python ptha_python/generate.py ' + pre + ' --zone ' + name + ' --folder ' + name + ' --ptha false';
+    if(name === 'antilles2') cmd += ' --clip 297,307,5,18.5';
+    cmd += '\npython ' + name + '/steps/step_total.py --skip-official';
+    out.appendChild(el('div', 'path', 'Command for ' + name + ' (run from the repository root, environment active)'));
+    var p = el('pre', '', cmd); out.appendChild(p); wrapCopy(p);
+    var w = [];
+    if(/no SLAB1\.0 grid/.test(notes)) w.push('Step 1 cannot download the SLAB1.0 raster for this region by itself: you have to download it by hand (see troubleshooting.html).');
+    if(/retired/.test(ptha)) w.push('PTHA18 retired this zone in favour of a "2" version: it can be generated, but step 8 stops for it.');
+    if(/not verified/.test(z[1])) w.push('The region may have no data inside this zone (' + z[1] + ').');
+    if(/SLAB1\.0 sum raster ends/.test(notes)) w.push(notes + '.');
+    if(name === 'antilles2') w.push('The Caribbean region covers more than the Lesser Antilles, so the --clip window is needed (already added).');
+    if(/automatic/.test(notes)) w.push('Its two ends are cut automatically at the end points of Berryman et al. (2015); no option is needed.');
+    if(w.length){ var box = el('div', 'warn'), ul = el('ul'); w.forEach(function(t){ ul.appendChild(el('li', '', t)); }); box.appendChild(ul); out.appendChild(box); }
+    out.appendChild(el('p', '', 'Add extra flags at the end of the first line, for example --rupture-size local or --variable-mu on.'));
+  }
+  ZONES.forEach(function(z){
+    if(/^none/.test(z[1])) z[2] = '';
+    var tr = el('tr', 'zrow');
+    var c1 = el('td'); c1.appendChild(el('code', '', z[0])); tr.appendChild(c1);
+    var c2 = el('td');
+    if(z[2]){ c2.appendChild(el('code', '', z[2])); c2.appendChild(document.createTextNode(' ' + z[1].replace(/\s*\(\w+\)/, ''))); } else c2.textContent = z[1];
+    tr.appendChild(c2);
+    var c3 = el('td'); c3.appendChild(el('span', 'pill ' + (z[3] === 'SLAB2.0' ? 'p2' : 'p1'), z[3])); tr.appendChild(c3);
+    var c4 = el('td'); if(/retired/.test(z[4])) c4.appendChild(el('span', 'pill ret', 'retired')); else c4.textContent = z[4]; tr.appendChild(c4);
+    tr.appendChild(el('td', '', z[5]));
+    tr.onclick = function(){ if(selRow) selRow.classList.remove('sel'); selRow = tr; tr.classList.add('sel'); show(z); };
+    tr._z = z; tb.appendChild(tr);
+  });
+  document.getElementById('zq').addEventListener('input', function(){
+    var q = this.value.trim().toLowerCase();
+    Array.prototype.forEach.call(tb.children, function(tr){ tr.style.display = (!q || tr.textContent.toLowerCase().indexOf(q) >= 0) ? '' : 'none'; });
+  });
+  for(var i = 0; i < tb.children.length; i++) if(tb.children[i]._z[0] === 'calabria2'){ tb.children[i].onclick(); break; }
+})();
+
+/* steps strip */
+(function(){
+  var s = document.getElementById('steps');
+  STEPS.forEach(function(x, i){
+    if(i) s.appendChild(el('div', 'arrow', '→'));
+    var st = el('div', 'stage ' + x[2]);
+    st.appendChild(el('b', '', x[0])); st.appendChild(el('span', '', x[1]));
+    st.onclick = function(){ goTree(TREE.name + '/' + x[3]); };
+    s.appendChild(st);
+  });
+})();
+
+/* ------------------------------------------------------------------
+   EXTRA: how it works, pictures and text examples (from calabria2).
+   Keys are paths relative to the repository root.
+   ------------------------------------------------------------------ */
+var IMG = 'img/';
+var Z = 'examples/new_zones/calabria2/';
+var EXTRA = {};
+EXTRA[Z + 'steps/step1_fetch_slab2.py'] = {
+  how:'The SLAB raster is a map of the depth of the sinking plate. Step 1 finds the trench (0 km) and draws one line every 5 km below it, down to the seismogenic cutoff, cutting the crooked ends of the zone along a straight line.',
+  img:[IMG + 'ex_step1_contours.png'],
+  exampleTitle:'data/step1_contours_info.json (some of the keys)',
+  example:'{\n "zone": "calabria2",\n "raster": "ptha_python\\\\data\\\\slab2\\\\cal_slab2_dep_02.24.18.grd",\n "clip_bbox": null,\n "trench_ends": [[15.775, 37.282], [17.415, 39.071]],\n "trench_ramp_rise_km": 3.0,\n "cutoff_km_below_trench": 60.0\n}'};
+EXTRA[Z + 'steps/step2_build_grid.py'] = {
+  how:'Cuts the contours into quadrilateral unit sources: rows down dip, columns along strike, neighbouring cells sharing their corners. By default cells are about 50 x 50 km on average. The saved mesh is reused by steps 7 and 9.',
+  img:[IMG + 'ex_mesh_map.png']};
+EXTRA[Z + 'steps/step3_convergence.py'] = {
+  how:'How fast the plates converge sets how many earthquakes the zone can have. Each column of the mesh is matched to the nearest plate-boundary piece of Bird (2003) and the convergence is area-weighted. It also warns if the mesh runs past its own plate boundary. The figure of the convergence on the mesh is drawn later, by step 9.'};
+EXTRA[Z + 'steps/step9_report.py'] = {
+  how:'Reads what steps 1 to 8 wrote, draws more figures (the mesh coloured by convergence and the mesh profile, shown here) and writes the CSV exports and report.html.',
+  img:[IMG + 'ex_convergence.png', IMG + 'ex_mesh_profile.png']};
+EXTRA[Z + 'steps/step7_run.py'] = {
+  how:'The logic tree: many possible recurrence models, each with a weight. The earthquakes that really happened (step 5) update the weights (LEVEL 3), then the edge correction (LEVEL 4) and percentiles (LEVEL 5) give the final exceedance-rate curve with its uncertainty.',
+  img:[IMG + 'ex_branch_fan.png', IMG + 'ex_percentiles.png']};
+EXTRA[Z + 'steps/step_total.py'] = {
+  how:'It runs each step as its own subprocess, exactly as if you typed them one at a time, and stops at the first required step that fails. A failed optional step (7b, 7c, 8, and 7d in folders generated now) is reported and the run goes on.',
+  exampleTitle:'Flags',
+  example:'--skip-official        no step 8 (no R needed)\n--skip-hs              no steps 7b and 7c (and 7d in folders generated now)\n--auto-clip            re-run with the mesh cut where step 3 saw another plate boundary\n--download-official-hs-vaus   pass --download-hs to step 8'};
+EXTRA[Z + 'outputs/rate_curves.csv'] = {
+  how:'Two columns: magnitude and the exceedance rate per year of earthquakes of at least that magnitude. One over the rate is the return period.',
+  exampleTitle:'First lines',
+  example:'Mw,exceedance_rate_unsegmented\n7.2000000000000002,0.016130446525306753\n7.21,0.015704683583902479\n7.2199999999999998,0.015297551327810254'};
+EXTRA[Z + 'mesh/mesh.dat'] = {
+  how:'The format that --mesh-file reads, so any finished mesh can be reused in another run.',
+  exampleTitle:'First line (4 corners: lon lat depth)',
+  example:'17.93789890 39.28710110 -0.00000000 18.34409269 38.99878699 -0.00000000 17.94516540 38.93156183 -2.61744154 17.63515092 39.15762279 -3.09127210'};
+EXTRA[Z + 'outputs/figures'] = {img:[IMG + 'ex_moment_balance.png', IMG + 'ex_scenario_rates.png']};
+EXTRA['ptha_python/pyptha/moment_balance.py'] = {img:[IMG + 'ex_moment_balance.png']};
+EXTRA['ptha_python/logic_tree/run_logic_tree.py'] = {img:[IMG + 'ex_segmentation.png'], imgTitle:'What it looks like (cascadia, outputs/figures/fig_segmentation.png)'};
+Object.keys(EXTRA).forEach(function(k){
+  var n = byPath[TREE.name + '/' + k];
+  if(!n){ console.error('EXTRA path not found: ' + k); return; }
+  Object.keys(EXTRA[k]).forEach(function(f){ n[f] = EXTRA[k][f]; });
+});
+
+/* gallery */
+var GALLERY = [
+  {t:'Trench and SLAB contours', f:'ex_step1_contours.png', by:'step 1, step1_fetch_slab2.py', c:'The trench and one depth line every 5 km below it. Everything else is built on these lines.', n:Z + 'steps/step1_fetch_slab2.py'},
+  {t:'The mesh', f:'ex_mesh_map.png', by:'step 2, step2_build_grid.py', c:'Unit sources of about 50 x 50 km on the plate interface: the pieces that can slip in a scenario.', n:Z + 'steps/step2_build_grid.py'},
+  {t:'The mesh in profile', f:'ex_mesh_profile.png', by:'step 9, step9_report.py', c:'The same cells seen from the side: how the plate dips with depth.', n:Z + 'steps/step9_report.py'},
+  {t:'Convergence per cell', f:'ex_convergence.png', by:'step 9, step9_report.py (data from step 3)', c:'The speed at which the plates approach, mapped on the mesh. It controls how many earthquakes the zone can produce.', n:Z + 'steps/step9_report.py'},
+  {t:'Moment balance', f:'ex_moment_balance.png', by:'step 7, pyptha/moment_balance.py', c:'The slip released by the scenarios compared with the slip that convergence accumulates.', n:'ptha_python/pyptha/moment_balance.py'},
+  {t:'Scenario rates', f:'ex_scenario_rates.png', by:'step 7, run_logic_tree.py', c:'How often each rupture scenario is expected to happen.', n:Z + 'outputs/scenario_rates_calabria2.csv'},
+  {t:'The logic-tree fan', f:'ex_branch_fan.png', by:'step 7, run_logic_tree.py', c:'The exceedance-rate curve of every branch of the logic tree. The spread is the uncertainty.', n:Z + 'steps/step7_run.py'},
+  {t:'Percentiles', f:'ex_percentiles.png', by:'step 7', c:'The final curve with its percentile band: the answer to how often an earthquake of at least Mw X happens.', n:Z + 'outputs/exceedance_rate_percentiles.csv'},
+  {t:'Segmentation (Cascadia)', f:'ex_segmentation.png', by:'step 7, logic_tree/run_logic_tree.py (boundaries from lib/segmentation.py)', c:'LEVEL 0: the zone as one long fault or as along-strike segments, each with a weight.', n:'ptha_python/logic_tree/run_logic_tree.py'}
+];
+(function(){
+  var g = document.getElementById('gallery');
+  GALLERY.forEach(function(x){
+    var card = el('div', 'gcard');
+    var im = el('img'); im.src = IMG + x.f; im.alt = x.t; im.loading = 'lazy'; im.onclick = function(){ zoom(IMG + x.f); }; card.appendChild(im);
+    var b = el('div', 'gb'); b.appendChild(el('h3', '', x.t)); b.appendChild(el('div', 'by', 'Made by ' + x.by)); b.appendChild(el('p', '', x.c));
+    var bt = el('button', '', 'Show it in the tree'); bt.type = 'button';
+    bt.onclick = function(){ goTree(TREE.name + '/' + x.n); };
+    b.appendChild(bt); card.appendChild(b); g.appendChild(card);
+  });
+})();
+
+/* lightbox */
+function zoom(src){ var lb = document.getElementById('lb'); lb.firstElementChild.src = src; lb.style.display = 'flex'; }
+document.getElementById('lb').onclick = function(){ this.style.display = 'none'; };
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape') document.getElementById('lb').style.display = 'none'; });
+
+/* sanity: every shortcut, step and gallery target must exist */
+(function(){
+  var all = WISHES.map(function(x){ return x[1]; }).concat(GALLERY.map(function(x){ return x.n; }), STEPS.map(function(x){ return x[3]; }));
+  all.forEach(function(p){ if(!byPath[TREE.name + '/' + p]) console.error('broken link: ' + p); });
+  Object.keys(byId).forEach(function(k){ if(!byPath[byId[k]]) console.error('broken diagram id: ' + k); });
+})();
+
+select(TREE.name, false);
+</script>
+</body>
+</html>

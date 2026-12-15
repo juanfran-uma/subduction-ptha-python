@@ -6,6 +6,13 @@
 !/official_ptha_data/
 !/inputs_meshes/
 
+# The folder map (html/folder_map.html) and its figures are shipped; the other files in
+# html/ are local working pages and stay out.
+!/html/
+/html/*
+!/html/folder_map.html
+!/html/img/
+
 # The finished example runs that are shipped (see examples/README.md); every other
 # run under examples/ stays local.
 !/examples/

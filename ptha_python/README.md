@@ -44,14 +44,14 @@ What each part holds:
 | 8 | `step8_official.py` | `official_ptha_data/` and the rptha data (needs R) | `inputs/input_<zone>_official.json`, `outputs_official/`, `outputs_official_status.txt` |
 | 9 | `step9_report.py` | everything above | `report.html`, `outputs/exports/` (the CSV files behind it), mesh figures in `figures/`, and `report_unsegmented.html` on a segmented run |
 
-Steps 7b, 7c and 8 are optional. `step_total.py` reports a failed optional step and continues, and it stops at the first failure among the required steps. It runs step 7c only for a folder made with `--variable-mu on`, and step 8 fails with a message when R is missing.
+Steps 7b, 7c, 7d and 8 are optional. `step_total.py` reports a failed optional step and continues, and it stops at the first failure among the required steps. It runs step 7c only for a folder made with `--variable-mu on`, and step 8 fails with a message when R is missing.
 
 Flags of the scripts:
 
 | Script | Flag | Effect |
 |---|---|---|
 | `step_total.py` | `--skip-official` | do not run step 8 |
-| `step_total.py` | `--skip-hs` | do not run steps 7b and 7c |
+| `step_total.py` | `--skip-hs` | do not run steps 7b, 7c and 7d |
 | `step_total.py` | `--auto-clip` | pass `--auto-clip` to step 1 and `--force` to step 6 (needs one earlier run) |
 | `step_total.py` | `--download-official-hs-vaus` | pass `--download-hs` to step 8 |
 | `step1_fetch_slab2.py` | `--auto-clip` | cut the columns that step 3 found on another plate boundary |

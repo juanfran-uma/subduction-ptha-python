@@ -43,7 +43,7 @@
       </g>
     </svg>
   </figure>
-  <p>Step 7 replaces the whole <code>outputs/</code> folder, including the results of steps 7b and 7c. After re-running step 7, run 7b and 7c again (if the folder uses them) before step 9, or the report has no HS and VAUS section.</p>
+  <p>Step 7 replaces the whole <code>outputs/</code> folder, including the results of steps 7b, 7c and 7d. After re-running step 7, run 7b, 7c and 7d again (if the folder uses them) before step 9, or the report has no HS and VAUS section.</p>
 </section>
 
 <section>
@@ -99,32 +99,32 @@
 
 <section>
   <h2 id="recipes">The changes people ask for most</h2>
-  <p>Each row names the place to edit and the steps to run afterwards, in order. "7b, 7c" means those steps, if the folder uses them. Run <code>step6_write_input.py --force</code> wherever it is named: it rebuilds the input JSON, so it discards your other hand edits of that file.</p>
+  <p>Each row names the place to edit and the steps to run afterwards, in order. "7b, 7c, 7d" means those steps, if the folder uses them. Run <code>step6_write_input.py --force</code> wherever it is named: it rebuilds the input JSON, so it discards your other hand edits of that file.</p>
   <div class="tbl"><table class="fixed">
     <colgroup><col style="width:21%"><col style="width:45%"><col style="width:34%"></colgroup>
     <tr><th>Change</th><th>Where, and what to edit</th><th>Then run</th></tr>
     <tr><td>The zone, the region or an option of generate.py</td><td>Not in place. The zone name is written into every step script, and the options into the folder. Generate a new folder with <code>--zone</code> or the option</td><td>that folder's steps 1 to 9 (<code>step_total.py</code>)</td></tr>
-    <tr><td>The clip window</td><td>New folder with <code>--clip</code>, or edit <code>CLIP_BBOX</code> in <code>steps/step1_fetch_slab2.py</code>, for example <code>(297, 307, 5, 18.5)</code></td><td>1, 2, 3, 5, 6 with <code>--force</code>, 7, 7b, 7c, 9</td></tr>
-    <tr><td>The seismogenic cutoff</td><td>There is no constant for it in the folder. Step 1 calls <code>berryman_cutoff_km(PTHA18_ZONE_NAME)</code>: in <code>step1_fetch_slab2.py</code>, set <code>cutoff</code> to your value (in km below the trench, a multiple of 5) on the line after that call, or change the zone's rows in <code>lib/berryman_params.py</code> (shared by every folder, read again by each new one)</td><td>1, 2, 3, 5, 6 with <code>--force</code>, 7, 7b, 7c, 9</td></tr>
-    <tr><td>The unit-source size</td><td><code>DESIRED_WIDTH_KM</code> (and <code>DESIRED_LENGTH_KM</code>) in <code>steps/step2_build_grid.py</code></td><td>2, 3, 5, 6 with <code>--force</code>, 7, 7b, 7c, 9</td></tr>
-    <tr><td>The convergence</td><td><code>CONVERGENCE_OVERRIDE_MM_PER_YR = 35.0</code> in <code>steps/step3_convergence.py</code> (<a href="#convergence">Example 1</a>)</td><td>3, 6 with <code>--force</code>, 7, 7b, 7c, 9</td></tr>
-    <tr><td>The GCMT window</td><td><code>WINDOW_START</code> and <code>WINDOW_END</code> in steps 4, 5 and 6. Step 4 downloads monthly files up to the current month, so a later end date is available</td><td>4, 5, 6 with <code>--force</code>, 7, 7b, 7c, 9</td></tr>
-    <tr><td>The earthquake selection rule</td><td><code>BUFFER_DEG</code>, <code>RAKE_TOL_DEG</code>, <code>STRIKE_TOL_DEG</code>, <code>MAX_DEPTH_KM</code> in <code>steps/step5_subset_gcmt.py</code></td><td>5, 6 with <code>--force</code>, 7, 7b, 7c, 9</td></tr>
-    <tr><td>Mmin and Mmax</td><td>In the input JSON: <code>events.Mmin</code>, <code>events.Mmax</code>, and <code>rates.Mw_min</code> (keep it at Mmin minus half of <code>dMw</code>). <code>observed_seismicity.threshold_Mw</code> must not be below <code>Mw_min</code>, or step 7 stops. If you use <code>--cell-size strasser</code>, <code>CELL_CAP_MW</code> in step 2 must stay equal to Mmin. Also set <code>percentiles.threshold_Mw</code> to magnitudes inside the new range. These values are written by step 6 as fixed numbers, so <code>--force</code> restores them</td><td>7, 7b, 7c, 9</td></tr>
-    <tr><td>The b-value range</td><td><code>rates.b_anchor</code> in the input JSON, as <code>[min, preferred, max]</code> (<a href="#jso">Example 2</a>)</td><td>7, 7b, 7c, 9</td></tr>
-    <tr><td>The coupling range</td><td><code>rates.coupling.spreadsheet_values</code> (<code>[min, preferred, max]</code>) and <code>rates.coupling.uniform_range</code> in the input JSON</td><td>7, 7b, 7c, 9</td></tr>
-    <tr><td>The number of logic-tree branches</td><td><code>rates.n_logic_tree_bins</code> in the input JSON (coupling 20, b 20, Mw_max 40 give the 32,000 branches of PTHA18)</td><td>7, 7b, 7c, 9</td></tr>
-    <tr><td>The number of realisations</td><td>Heterogeneous slip: <code>REALISATIONS_PER_FAUS_PLACEMENT</code> and <code>MIN_HS_EVENTS_PER_MAGNITUDE</code> in <code>steps/step7b_stochastic_slip.py</code>, or the flags <code>--max-placements-per-mw</code> and <code>--max-fields-per-mw</code>. LEVEL 5 samples: <code>percentiles.N</code> in the input JSON</td><td>7b, 7c, 9 for the fields. 7, 7b, 7c, 9 for <code>percentiles.N</code></td></tr>
-    <tr><td>The seeds</td><td>Mesh: <code>SEED</code> in step 2. Slip fields: <code>RNG_SEED</code> in step 7b. LEVEL 5 sampling: <code>percentiles.seed</code> in the input JSON</td><td>mesh: 2, 3, 5, 6 with <code>--force</code>, 7, 7b, 7c, 9. Slip fields: 7b, 7c, 9. Sampling: 7, 7b, 7c, 9</td></tr>
+    <tr><td>The clip window</td><td>New folder with <code>--clip</code>, or edit <code>CLIP_BBOX</code> in <code>steps/step1_fetch_slab2.py</code>, for example <code>(297, 307, 5, 18.5)</code></td><td>1, 2, 3, 5, 6 with <code>--force</code>, 7, 7b, 7c, 7d, 9</td></tr>
+    <tr><td>The seismogenic cutoff</td><td>There is no constant for it in the folder. Step 1 calls <code>berryman_cutoff_km(PTHA18_ZONE_NAME)</code>: in <code>step1_fetch_slab2.py</code>, set <code>cutoff</code> to your value (in km below the trench, a multiple of 5) on the line after that call, or change the zone's rows in <code>lib/berryman_params.py</code> (shared by every folder, read again by each new one)</td><td>1, 2, 3, 5, 6 with <code>--force</code>, 7, 7b, 7c, 7d, 9</td></tr>
+    <tr><td>The unit-source size</td><td><code>DESIRED_WIDTH_KM</code> (and <code>DESIRED_LENGTH_KM</code>) in <code>steps/step2_build_grid.py</code></td><td>2, 3, 5, 6 with <code>--force</code>, 7, 7b, 7c, 7d, 9</td></tr>
+    <tr><td>The convergence</td><td><code>CONVERGENCE_OVERRIDE_MM_PER_YR = 35.0</code> in <code>steps/step3_convergence.py</code> (<a href="#convergence">Example 1</a>)</td><td>3, 6 with <code>--force</code>, 7, 7b, 7c, 7d, 9</td></tr>
+    <tr><td>The GCMT window</td><td><code>WINDOW_START</code> and <code>WINDOW_END</code> in steps 4, 5 and 6. Step 4 downloads monthly files up to the current month, so a later end date is available</td><td>4, 5, 6 with <code>--force</code>, 7, 7b, 7c, 7d, 9</td></tr>
+    <tr><td>The earthquake selection rule</td><td><code>BUFFER_DEG</code>, <code>RAKE_TOL_DEG</code>, <code>STRIKE_TOL_DEG</code>, <code>MAX_DEPTH_KM</code> in <code>steps/step5_subset_gcmt.py</code></td><td>5, 6 with <code>--force</code>, 7, 7b, 7c, 7d, 9</td></tr>
+    <tr><td>Mmin and Mmax</td><td>In the input JSON: <code>events.Mmin</code>, <code>events.Mmax</code>, and <code>rates.Mw_min</code> (keep it at Mmin minus half of <code>dMw</code>). <code>observed_seismicity.threshold_Mw</code> must not be below <code>Mw_min</code>, or step 7 stops. If you use <code>--cell-size strasser</code>, <code>CELL_CAP_MW</code> in step 2 must stay equal to Mmin. Also set <code>percentiles.threshold_Mw</code> to magnitudes inside the new range. These values are written by step 6 as fixed numbers, so <code>--force</code> restores them</td><td>7, 7b, 7c, 7d, 9</td></tr>
+    <tr><td>The b-value range</td><td><code>rates.b_anchor</code> in the input JSON, as <code>[min, preferred, max]</code> (<a href="#jso">Example 2</a>)</td><td>7, 7b, 7c, 7d, 9</td></tr>
+    <tr><td>The coupling range</td><td><code>rates.coupling.spreadsheet_values</code> (<code>[min, preferred, max]</code>) and <code>rates.coupling.uniform_range</code> in the input JSON</td><td>7, 7b, 7c, 7d, 9</td></tr>
+    <tr><td>The number of logic-tree branches</td><td><code>rates.n_logic_tree_bins</code> in the input JSON (coupling 20, b 20, Mw_max 40 give the 32,000 branches of PTHA18)</td><td>7, 7b, 7c, 7d, 9</td></tr>
+    <tr><td>The number of realisations</td><td>Heterogeneous slip: <code>REALISATIONS_PER_FAUS_PLACEMENT</code> and <code>MIN_HS_EVENTS_PER_MAGNITUDE</code> in <code>steps/step7b_stochastic_slip.py</code>, or the flags <code>--max-placements-per-mw</code> and <code>--max-fields-per-mw</code>. LEVEL 5 samples: <code>percentiles.N</code> in the input JSON</td><td>7b, 7c, 7d, 9 for the fields. 7, 7b, 7c, 7d, 9 for <code>percentiles.N</code></td></tr>
+    <tr><td>The seeds</td><td>Mesh: <code>SEED</code> in step 2. Slip fields: <code>RNG_SEED</code> in step 7b. LEVEL 5 sampling: <code>percentiles.seed</code> in the input JSON</td><td>mesh: 2, 3, 5, 6 with <code>--force</code>, 7, 7b, 7c, 7d, 9. Slip fields: 7b, 7c, 7d, 9. Sampling: 7, 7b, 7c, 7d, 9</td></tr>
     <tr><td>Segments or their boundary rule</td><td>New folder with <code>--segmented true</code> and <code>--segment-boundaries</code> (<a href="segmentation.html">Segmented vs unsegmented</a>)</td><td>that folder's steps 1 to 9</td></tr>
     <tr><td>The variable shear modulus</td><td>New folder with <code>--variable-mu on</code>, or run <code>step7c_variable_mu.py --force</code> in an existing one after step 7b</td><td>7c, 9</td></tr>
   </table></div>
-  <p>The 7b and 7c steps are listed after step 7 because step 7 deletes their results. If you only change something in step 7b, steps 7 and the earlier ones keep their results.</p>
+  <p>The 7b, 7c and 7d steps are listed after step 7 because step 7 deletes their results. If you only change something in step 7b, steps 7 and the earlier ones keep their results.</p>
 
   <h3 id="same-folder">Running again in the same folder</h3>
   <ul class="tight">
     <li><b>The input JSON is kept.</b> <code>step_total.py</code> does not pass <code>--force</code> to step 6 (only <code>--auto-clip</code> does), so a changed constant in step 2 or 3 does not reach the JSON until step 6 is run with <code>--force</code>.</li>
-    <li><b>Step 7 replaces <code>outputs/</code></b> as a whole, so the HS, VAUS and variable shear modulus results are gone until 7b and 7c run again. <code>step_total.py</code> runs them.</li>
+    <li><b>Step 7 replaces <code>outputs/</code></b> as a whole, so the HS, VAUS and variable shear modulus results are gone until 7b, 7c and 7d run again. <code>step_total.py</code> runs them.</li>
     <li><b>Downloads are kept.</b> Step 4 reuses the <code>.ndk</code> files in <code>data/gcmt/</code> (delete a file to download it again), and step 1 reuses the SLAB raster, from the folder or from <code>ptha_python/data/slab2/</code>.</li>
     <li><b>Step 8's results stay</b> in <code>outputs_official/</code> until step 8 runs again.</li>
     <li><b>The report and <code>RUN.html</code>.</b> Step 9 writes <code>report.html</code> again. Each complete <code>step_total.py</code> run adds a line to <code>RUN.html</code>.</li>

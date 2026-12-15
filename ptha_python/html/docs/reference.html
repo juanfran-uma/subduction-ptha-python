@@ -26,7 +26,7 @@
   <h2 id="at-a-glance">At a glance</h2>
   <div class="tbl"><table>
     <tr><th>Program</th><th>Run it as</th><th>What it does</th></tr>
-    <tr><td><code>generate.py</code></td><td><code>python ptha_python/generate.py NAME [options]</code></td><td>Creates a folder with the step scripts (steps 1 to 9, 7b, 7c and <code>step_total.py</code>), their settings, a <code>RUN.html</code> and a <code>README.md</code>. It runs nothing else and never overwrites a folder.</td></tr>
+    <tr><td><code>generate.py</code></td><td><code>python ptha_python/generate.py NAME [options]</code></td><td>Creates a folder with the step scripts (steps 1 to 9, 7b, 7c, 7d and <code>step_total.py</code>), their settings, a <code>RUN.html</code> and a <code>README.md</code>. It runs nothing else and never overwrites a folder.</td></tr>
     <tr><td><code>step_total.py</code></td><td><code>python FOLDER/steps/step_total.py [flags]</code></td><td>Runs steps 1 to 9 in order, stopping at the first required step that fails.</td></tr>
     <tr><td>Each step</td><td><code>python FOLDER/steps/stepN_name.py [flags]</code></td><td>Runs one step. Used to repeat a single step after a change.</td></tr>
     <tr><td><code>list_regions.py</code></td><td><code>python ptha_python/list_regions.py</code></td><td>Lists the SLAB2.0 regions with their ScienceBase ids, and the same regions with their prefixes and SLAB1.0 zones.</td></tr>
@@ -89,7 +89,7 @@
     <colgroup><col style="width:30%"><col style="width:70%"></colgroup>
     <tr><th>Flag</th><th>What it does</th></tr>
     <tr><td><code>--skip-official</code></td><td>Skips step 8 without trying it. Use it when R with rptha is not installed.</td></tr>
-    <tr><td><code>--skip-hs</code></td><td>Skips step 7b and step 7c.</td></tr>
+    <tr><td><code>--skip-hs</code></td><td>Skips steps 7b, 7c and 7d.</td></tr>
     <tr><td><code>--auto-clip</code></td><td>Runs step 1 with <code>--auto-clip</code> and step 6 with <code>--force</code>. Step 1 cuts the along-strike columns that step 3 flagged as lying on a different plate boundary, using a window derived from the mesh. It needs steps 1 to 3 to have run once, because the finding comes from the mesh they produced. Step 6 rewrites the input file, so any hand edit to it is lost.</td></tr>
     <tr><td><code>--download-official-hs-vaus</code></td><td>Passes <code>--download-hs</code> to step 8, which fetches PTHA18's published HS and VAUS catalogues for the zone from NCI THREDDS and compares step 7b's fields with them. The downloads can be large, and they only feed one section of the report.</td></tr>
   </table></div>
@@ -146,7 +146,7 @@
     <tr><td>7c, total</td><td><code>VARIABLE_MU</code></td><td>False, or True with <code>--variable-mu on</code>. It makes step_total run 7c, and step 7c do its work without <code>--force</code>.</td></tr>
     <tr><td>8</td><td><code>OFFICIAL_MW_TOL</code></td><td>0.05: the magnitude tolerance when a scenario of this run is matched with one of PTHA18's published HS or VAUS scenarios.</td></tr>
     <tr><td>9</td><td><code>LEAFLET_CDN</code>, <code>ESRI_TILES</code>, <code>SEGMENT_COLOURS</code></td><td>The web addresses the report's map loads, and the colours of the segments.</td></tr>
-    <tr><td>total</td><td><code>STEPS</code></td><td>The list of steps with a flag saying whether each is required (1 to 7 and 9) or optional (7b, 7c and 8).</td></tr>
+    <tr><td>total</td><td><code>STEPS</code></td><td>The list of steps with a flag saying whether each is required (1 to 7 and 9) or optional (7b, 7c, 7d and 8).</td></tr>
   </table></div>
 </section>
 
@@ -223,7 +223,7 @@
     input_ZONE_scratch.json <span class="c">the input of the logic tree, written by step 6</span>
     input_ZONE_scratch_variable_mu.json <span class="c">the variable shear modulus input, written by step 7c</span>
     input_ZONE_official.json <span class="c">step 8: PTHA18's official input, with its Bird profiles</span>
-  <span class="d">outputs/</span>         <span class="c">the results of steps 7, 7b, 7c and 9, see the tables below. Step 7 replaces the whole folder</span>
+  <span class="d">outputs/</span>         <span class="c">the results of steps 7, 7b, 7c, 7d and 9, see the tables below. Step 7 replaces the whole folder</span>
     exports/               <span class="c">CSV files for other tools (step 9)</span>
     figures/               <span class="c">the figures of the logic tree run</span>
     hs_slip_fields/, vaus_slip_fields/  <span class="c">step 7b: summary.csv and comparison_features.npz</span>

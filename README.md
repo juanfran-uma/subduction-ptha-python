@@ -11,6 +11,7 @@ The code stops at earthquake rates. It does not simulate tsunamis or compute haz
 The guide is a set of web pages inside this repository, in `ptha_python/html/docs/`:
 
 - **New here? Start with [`getting_started.html`](ptha_python/html/docs/getting_started.html).** It goes step by step from the installation to your first report, with a short explanation of what each step does and of the options of `generate.py` that decide the result.
+- **Lost in the folders?** [`html/folder_map.html`](html/folder_map.html) is a map of every folder and file: which ones you run, which ones you may edit and which ones are results.
 - **Everything else** (the method, every option, every output file, troubleshooting) starts at [`index.html`](ptha_python/html/docs/index.html).
 
 GitHub shows `.html` files as source code, not as pages. To read the guide, clone or download the repository and open the file in your browser (double-click it).
@@ -25,15 +26,15 @@ Each run creates a folder that holds:
 - `report.html`: one page (its figures are embedded; only the map loads from the internet) that explains every step, with the numbers it produced and the exceedance-rate curve. When step 8 has run, it also compares the result with PTHA18's own run.
 - `RUN.html`: the exact commands that created the folder.
 
-Steps 7b (heterogeneous and variable-area slip), 7c (variable shear modulus, only with `--variable-mu on`) and 8 (PTHA18's official run, which needs R) are optional.
+Steps 7b (heterogeneous and variable-area slip), 7c (variable shear modulus, only with `--variable-mu on`), 7d (the heterogeneous-slip scenarios as one netCDF table) and 8 (PTHA18's official run, which needs R) are optional.
 
 ## Quick start
 
 You need Python 3.11 or newer (tested on 3.11 and 3.13; older versions were not tested) and the packages in `requirements.txt`. The versions listed there are minimums, not exact versions: a newer release can change the last digits of the results (see `examples/README.md`). Every command is run from the repository root, the folder that `git clone` creates.
 
 ```
-git clone <repository URL>
-cd <the cloned folder>
+git clone https://github.com/juanfran-uma/subduction-ptha-python
+cd subduction-ptha-python
 python -m venv .venv
 .venv\Scripts\Activate.ps1             (Windows PowerShell; cmd: .venv\Scripts\activate.bat; macOS and Linux: source .venv/bin/activate)
 pip install -r requirements.txt
