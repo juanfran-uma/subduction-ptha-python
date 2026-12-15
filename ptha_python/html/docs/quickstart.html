@@ -123,6 +123,8 @@ pip install -r requirements.txt</pre></div></div>
     <tr><td><code>--columns trench|average|trench-edited|average-edited</code></td><td>OPTIONAL</td><td>unit sources along strike: <code>trench</code> is the trench length / 50 km (PTHA18's rule); <code>average</code> uses the average row length instead; the <code>-edited</code> values keep that mesh unless a cell misreads the dip by more than 8 degrees, and then redesign it</td><td><code>trench</code></td></tr>
     <tr><td><code>--cell-size mean|strasser</code></td><td>OPTIONAL</td><td><code>mean</code>: cells of about 50 x 50 km on average (PTHA18's rule). <code>strasser</code>: no cell larger than the smallest rupture divided by <code>--cell-k</code></td><td><code>mean</code></td></tr>
     <tr><td><code>--cell-k K</code></td><td>OPTIONAL (only with --cell-size strasser)</td><td>with <code>--cell-size strasser</code>, the divisor applied to the smallest rupture</td><td><code>1.5</code></td></tr>
+    <tr><td><code>--length-km KM</code></td><td>OPTIONAL</td><td>the desired unit-source length along strike, in km (for example <code>--length-km 40</code>). Written into <code>DESIRED_LENGTH_KM</code> of step 2. Not with <code>--mesh-file</code> or <code>--cell-size strasser</code>. If you prefer not to edit step 2 by hand, use <code>--length-km 40 --width-km 40</code>: the new folder's steps 2, 3 and input JSON agree. Editing the length later needs steps 2, 3, 5, 6 <code>--force</code>, 7, 7b, 7d, 9, not step 7 alone</td><td>50 km</td></tr>
+    <tr><td><code>--width-km KM</code></td><td>OPTIONAL</td><td>the desired unit-source width down dip, in km. Written into <code>DESIRED_WIDTH_KM</code> of step 2. With <code>--ptha true</code> the number of down-dip rows is fixed to PTHA18's, so this flag does not change the cells: use <code>--ptha false</code>. Same restrictions as <code>--length-km</code></td><td>50 km</td></tr>
     <tr><td><code>--clip LON_MIN,LON_MAX,LAT_MIN,LAT_MAX</code></td><td>OPTIONAL</td><td>step 1 uses only this window of the SLAB raster, for a region that covers more than the source zone. Longitudes are in the raster's own convention (0 to 360 for the Caribbean: <code>--clip 297,307,5,18.5</code>). A value that starts with a minus sign must be written with an equals sign, <code>--clip=-180,-170,-40,-10</code>, or the command line reads it as another option</td><td>none</td></tr>
     <tr><td><code>--mesh-file FILE</code></td><td>OPTIONAL</td><td>use an external quadrilateral mesh instead of building one from SLAB; step 2 reads the file (step 1 has nothing to fetch)</td><td>none</td></tr>
     <tr><td><code>--mesh-depth-units auto|m|km</code></td><td>OPTIONAL (only with --mesh-file)</td><td>depth units of <code>--mesh-file</code>; <code>auto</code> reads metres if any depth exceeds 200, else km</td><td><code>auto</code></td></tr>
@@ -206,6 +208,10 @@ pip install -r requirements.txt</pre></div></div>
         <div class="seg" data-key="cell"><button data-v="mean" class="on">mean</button><button data-v="strasser">strasser</button></div></div>
       <div class="field"><label class="t" for="b-cellk">--cell-k (strasser only)</label>
         <input type="number" id="b-cellk" value="1.5" step="0.1" min="0.1"></div>
+      <div class="field"><label class="t" for="b-len">--length-km (optional)</label>
+        <input type="number" id="b-len" placeholder="50" step="1" min="0.1"></div>
+      <div class="field"><label class="t" for="b-wid">--width-km (optional)</label>
+        <input type="number" id="b-wid" placeholder="50" step="1" min="0.1"></div>
       <div class="field"><label class="t">--convergence</label>
         <div class="seg" data-key="conv"><button data-v="bird" class="on">bird</button><button data-v="bird-griffin">bird-griffin</button></div></div>
       <div class="field"><label class="t">--rupture-size</label>
@@ -239,7 +245,7 @@ pip install -r requirements.txt</pre></div></div>
       <p class="where" id="b-open"></p>
       <div id="b-err" class="callout warn" hidden></div>
       <div id="b-note" class="callout" hidden><span class="lbl">Notes on this combination</span><ul class="tight" id="b-notes"></ul></div>
-      <div class="callout"><span class="lbl">Check before running</span>The builder refuses the combinations that <code>generate.py</code> refuses: <code>--cell-size strasser</code> needs <code>--discretizer optimal</code>, no <code>--mesh-file</code> and a positive <code>--cell-k</code>; the <code>-edited</code> values of <code>--columns</code> need <code>--discretizer optimal</code>, <code>--cell-size mean</code> and no <code>--mesh-file</code>; <code>--clip</code> needs four numbers with the minimum below the maximum; <code>--ptha true</code> needs a zone that PTHA18 modelled. It cannot check that the region name matches exactly one region, that <code>--id</code> is one of the 27 ids, that the <code>--mesh-file</code> exists, or that an empty zone can be guessed: <code>generate.py</code> checks those. Options marked <b>not PTHA18's procedure</b> in <a href="reference.html#generate-options">the reference</a> change the result away from PTHA18's. If the folder already exists, <code>generate.py</code> creates <code>NAME_2</code> instead (then <code>NAME_3</code>) and prints the name it used; use that name in the second command.</div>
+      <div class="callout"><span class="lbl">Check before running</span>The builder refuses the combinations that <code>generate.py</code> refuses: <code>--cell-size strasser</code> needs <code>--discretizer optimal</code>, no <code>--mesh-file</code> and a positive <code>--cell-k</code>; the <code>-edited</code> values of <code>--columns</code> need <code>--discretizer optimal</code>, <code>--cell-size mean</code> and no <code>--mesh-file</code>; <code>--length-km</code> and <code>--width-km</code> must be positive and need no <code>--mesh-file</code> and <code>--cell-size mean</code>; <code>--clip</code> needs four numbers with the minimum below the maximum; <code>--ptha true</code> needs a zone that PTHA18 modelled. It cannot check that the region name matches exactly one region, that <code>--id</code> is one of the 27 ids, that the <code>--mesh-file</code> exists, or that an empty zone can be guessed: <code>generate.py</code> checks those. Options marked <b>not PTHA18's procedure</b> in <a href="reference.html#generate-options">the reference</a> change the result away from PTHA18's. If the folder already exists, <code>generate.py</code> creates <code>NAME_2</code> instead (then <code>NAME_3</code>) and prints the name it used; use that name in the second command.</div>
     </div>
   </div>
 </section>
@@ -309,6 +315,8 @@ python alaskaaleutians_mesh/steps/step_total.py --skip-official</pre></div>
     var clip = $("b-clip").value.trim();
     var mesh = $("b-mesh").value.trim();
     var cellk = $("b-cellk").value.trim();
+    var lenkm = $("b-len").value.trim();
+    var widkm = $("b-wid").value.trim();
     var columns = $("b-columns").value;
     var units = $("b-units").value;
     var disc = sel.discretizer, cell = sel.cell;
@@ -341,6 +349,12 @@ python alaskaaleutians_mesh/steps/step_total.py --skip-official</pre></div>
       if (mesh) errs.push("--cell-size strasser cannot be combined with --mesh-file.");
       if (cellk !== "" && !(NUM.test(cellk) && Number(cellk) > 0)) errs.push("--cell-k must be a positive number.");
     }
+    [["--length-km", lenkm], ["--width-km", widkm]].forEach(function (f) {
+      if (f[1] === "") return;
+      if (!(NUM.test(f[1]) && Number(f[1]) > 0)) errs.push(f[0] + " must be a positive number of km.");
+      else if (mesh) errs.push(f[0] + " cannot be combined with --mesh-file.");
+      else if (cell === "strasser") errs.push(f[0] + " cannot be combined with --cell-size strasser.");
+    });
     if (edited) {
       if (disc !== "optimal") errs.push("--columns " + columns + " needs --discretizer optimal.");
       if (cell !== "mean") errs.push("--columns " + columns + " needs --cell-size mean.");
@@ -371,6 +385,8 @@ python alaskaaleutians_mesh/steps/step_total.py --skip-official</pre></div>
       notes.push("--columns is used only with --discretizer optimal.");
     if (cell !== "strasser" && cellk !== "" && cellk !== "1.5")
       notes.push("--cell-k is used only with --cell-size strasser.");
+    if (widkm !== "" && sel.ptha === "true")
+      notes.push("--width-km changes nothing with --ptha true: the number of down-dip rows is fixed to PTHA18's. Use --ptha false.");
     if (sel.seg === "false" && sel.sb !== "berryman")
       notes.push("--segment-boundaries is used only with --segmented true.");
     if (sel.mu === "on" && $("b-skiphs").checked)
@@ -392,6 +408,8 @@ python alaskaaleutians_mesh/steps/step_total.py --skip-official</pre></div>
     if (columns !== "trench") g.push("--columns " + columns);
     if (cell !== "mean") g.push("--cell-size " + cell);
     if (cell === "strasser" && cellk !== "" && cellk !== "1.5") g.push("--cell-k " + cellk);
+    if (lenkm !== "") g.push("--length-km " + lenkm);
+    if (widkm !== "") g.push("--width-km " + widkm);
     if (sel.conv !== "bird") g.push("--convergence " + sel.conv);
     if (sel.rup !== "rptha") g.push("--rupture-size " + sel.rup);
     if (sel.mu !== "off") g.push("--variable-mu " + sel.mu);
@@ -421,7 +439,7 @@ python alaskaaleutians_mesh/steps/step_total.py --skip-official</pre></div>
     notes.forEach(function (n) { var li = document.createElement("li"); li.textContent = n; nb.appendChild(li); });
     $("b-note").hidden = errs.length > 0 || notes.length === 0;
   }
-  ["b-region", "b-zone", "b-folder", "b-cellk", "b-clip", "b-mesh", "b-id"].forEach(function (id) {
+  ["b-region", "b-zone", "b-folder", "b-cellk", "b-len", "b-wid", "b-clip", "b-mesh", "b-id"].forEach(function (id) {
     $(id).addEventListener("input", update);
   });
   ["b-columns", "b-units", "b-skipoff", "b-skiphs", "b-autoclip", "b-dlhs"].forEach(function (id) {

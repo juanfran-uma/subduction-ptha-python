@@ -69,6 +69,14 @@ the same files this step deletes it, and runs/ with it when nothing else is in
 there. Re-running this step replaces outputs/ as a whole, including step 7b's
 results (re-run step 7b after it).
 
+Changing the unit-source LENGTH is not a step-7-only edit. The number of
+along-strike columns changes, and the per-column convergence profiles that
+step 3 wrote into the JSON no longer fit (step 7 stops with "has N values but
+the source has M along-strike columns"). Set DESIRED_LENGTH_KM in step 2, or
+generate a new folder with --length-km, and run steps 2, 3, 5, 6 --force, 7,
+7b, 7d and 9 again. Changing only the width keeps the columns, so editing the
+JSON and re-running step 7 onward is enough.
+
 Run from the repository root:
     python {{FOLDER}}/steps/step7_run.py
 """

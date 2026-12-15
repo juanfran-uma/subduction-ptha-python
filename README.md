@@ -62,6 +62,8 @@ Then open `kermadectonga2/report.html` in a browser. On macOS and Linux the Pyth
 | `--columns` | OPTIONAL | `trench` | Unit sources along strike: `trench` (trench length / 50 km, PTHA18's rule), `average`, or `trench-edited` / `average-edited`. |
 | `--cell-size` | OPTIONAL | `mean` | `mean` (about 50 x 50 km on average, PTHA18's rule) or `strasser` (no cell larger than the smallest rupture divided by `--cell-k`). |
 | `--cell-k` | OPTIONAL (only with --cell-size strasser) | `1.5` | With `--cell-size strasser`, the divisor applied to the smallest rupture. |
+| `--length-km` | OPTIONAL | `50` | Desired unit-source length along strike, in km (for example `--length-km 40`). Written into `DESIRED_LENGTH_KM` of step 2. Not with `--mesh-file` or `--cell-size strasser`. If you prefer not to edit step 2 by hand, use `--length-km 40 --width-km 40`: the new folder's steps 2, 3 and input JSON agree. Editing the length later needs steps 2, 3, 5, 6 `--force`, 7, 7b, 7d, 9, not step 7 alone. |
+| `--width-km` | OPTIONAL | `50` | Desired unit-source width down dip, in km. Written into `DESIRED_WIDTH_KM` of step 2. With `--ptha true` the number of down-dip rows is fixed to PTHA18's, so the cells do not change: use `--ptha false`. Same restrictions as `--length-km`. |
 | `--clip` | OPTIONAL | none | `LON_MIN,LON_MAX,LAT_MIN,LAT_MAX`: use only that window of the SLAB raster. |
 | `--mesh-file` | OPTIONAL | none | Use an external quadrilateral mesh instead of building one from SLAB. |
 | `--mesh-depth-units` | OPTIONAL (only with --mesh-file) | `auto` | Depth units of `--mesh-file`: `auto` (metres if any depth exceeds 200, else km), `m` or `km`. |

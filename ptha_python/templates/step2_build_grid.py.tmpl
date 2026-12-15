@@ -157,8 +157,11 @@ TRENCH_EDITED = {{TRENCH_EDITED}}
 # any PTHA18-internal file. This will not match puysegur2's real 35 km,
 # and that is the point: --ptha=false does not know puysegur2 is narrow
 # without reading PTHA18's own table for it.
-DESIRED_LENGTH_KM = 50.0
-DESIRED_WIDTH_KM = width_km(PTHA18_ZONE_NAME) if USE_PTHA else 50.0
+# generate.py writes the next two lines: --length-km and --width-km when given,
+# otherwise the defaults above (50 km; the PTHA18 width with --ptha true).
+# Step 6 reads them back from here, so editing them by hand also works.
+DESIRED_LENGTH_KM = {{DESIRED_LENGTH_KM}}
+DESIRED_WIDTH_KM = {{DESIRED_WIDTH_KM}}
 SEED = 1234
 
 # PTHA18's minimum of 2 down-dip rows. ReportPTHA.pdf p.14: "The only

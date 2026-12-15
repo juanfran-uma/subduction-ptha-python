@@ -197,7 +197,7 @@ pip install -r requirements.txt</pre></div></div>
       <p>Two ways, depending on the setting:</p>
       <ul>
         <li><b>An option of generate.py</b> (step 5): generate a new folder with the new option. The old one stays untouched, so you can compare the two.</li>
-        <li><b>A constant at the top of a step script</b>: open the script in a text editor, change the value, and run that step and the ones after it again. For example, for cells of 40 km instead of 50 km, edit <code>DESIRED_LENGTH_KM</code> and <code>DESIRED_WIDTH_KM</code> in <code>steps/step2_build_grid.py</code>, then run the scripts <code>step2</code>, <code>step3</code>, <code>step5</code>, <code>step6</code> (with <code>--force</code>), <code>step7</code>, <code>step7b</code> and <code>step9</code> again, in that order.</li>
+        <li><b>A constant at the top of a step script</b>: open the script in a text editor, change the value, and run that step and the ones after it again. For example, for cells of 40 km instead of 50 km, edit <code>DESIRED_LENGTH_KM</code> and <code>DESIRED_WIDTH_KM</code> in <code>steps/step2_build_grid.py</code> (or generate a new folder with <code>--length-km 40 --width-km 40</code> and skip the re-runs), then run the scripts <code>step2</code>, <code>step3</code>, <code>step5</code>, <code>step6</code> (with <code>--force</code>), <code>step7</code>, <code>step7b</code> and <code>step9</code> again, in that order.</li>
       </ul>
       <p>The table of which settings live where, and which steps to repeat, is in <a href="customise.html">Change a setting, re-run</a>.</p>
     </div>

@@ -412,6 +412,21 @@ def main():
                          "cells of at most 36 x 29 km, i.e. no larger than an "
                          "Mw 7.2 rupture one sigma smaller than Strasser's mean "
                          "in length and width; 2: at most 27 x 22 km.")
+    ap.add_argument("--length-km", type=float, default=None,
+                    help="desired unit-source length along strike, in km "
+                         "(written to DESIRED_LENGTH_KM in step 2, then to "
+                         "desired_unit_source_length in the input JSON). "
+                         "Default: 50. With --columns trench the number of "
+                         "columns is the trench length divided by this, "
+                         "rounded up. Needs a mesh built from SLAB: not with "
+                         "--mesh-file or --cell-size strasser.")
+    ap.add_argument("--width-km", type=float, default=None,
+                    help="desired unit-source width down dip, in km "
+                         "(DESIRED_WIDTH_KM, desired_unit_source_width). "
+                         "Default: 50. With --ptha true the number of "
+                         "down-dip rows is fixed to PTHA18's, so this flag "
+                         "does not change the cells: use --ptha false. "
+                         "Same restrictions as --length-km.")
     ap.add_argument("--clip", default=None,
                     help="optional LON_MIN,LON_MAX,LAT_MIN,LAT_MAX window: "
                          "step 1 uses only this part of the SLAB raster. For "
@@ -496,6 +511,17 @@ def main():
             raise SystemExit("--cell-size strasser needs --discretizer optimal")
         if not args.cell_k > 0:
             raise SystemExit("--cell-k must be positive")
+    for _flag, _val in (("--length-km", args.length_km), ("--width-km", args.width_km)):
+        if _val is None:
+            continue
+        if not 0 < _val < float("inf"):
+            raise SystemExit(f"{_flag} must be a positive, finite number of km")
+        if args.mesh_file:
+            raise SystemExit(f"{_flag} sets the size of the cells that step 2 cuts from "
+                             "SLAB; it cannot be combined with --mesh-file")
+        if args.cell_size == "strasser":
+            raise SystemExit(f"{_flag} cannot be combined with --cell-size strasser: its "
+                             "cell cap comes from the smallest rupture and --cell-k")
     trench_edited = args.columns.endswith("-edited")          # the mesh, redesigned only if it misreads the dip
     column_rule = args.columns.replace("-edited", "")
     if trench_edited and (args.mesh_file or args.discretizer != "optimal" or args.cell_size != "mean"):
@@ -547,6 +573,13 @@ def main():
     if args.cell_size == "strasser":
         print(f"  --cell-size=strasser --cell-k={args.cell_k:g}  (no unit source larger "
               f"than the Mmin rupture / {args.cell_k:g}; not PTHA18's procedure)")
+    if args.length_km is not None or args.width_km is not None:
+        print("  unit-source size: "
+              + (f"--length-km={args.length_km:g}" if args.length_km is not None else "length 50 km (default)")
+              + ", "
+              + (f"--width-km={args.width_km:g}" if args.width_km is not None
+                 else "width 50 km (PTHA18's width with --ptha true)")
+              + "  (written into step 2; not PTHA18's 50 km)")
     if trench_edited:
         print(f"  --columns={args.columns}  (the {column_rule} mesh is kept unless a cell misreads the dip by more "
               "than 8 deg; then step 2 designs a safe replacement; not PTHA18's procedure)")
@@ -591,6 +624,9 @@ def main():
         "COLUMN_RULE": repr(column_rule),
         "CELL_SIZE": repr(args.cell_size),
         "CELL_K": repr(args.cell_k),
+        "DESIRED_LENGTH_KM": repr(args.length_km) if args.length_km is not None else "50.0",
+        "DESIRED_WIDTH_KM": (repr(args.width_km) if args.width_km is not None
+                             else "width_km(PTHA18_ZONE_NAME) if USE_PTHA else 50.0"),
         "TRENCH_EDITED": "True" if trench_edited else "False",
         "RUPTURE_SIZE": repr(args.rupture_size),
         "CONVERGENCE": repr(args.convergence),
@@ -647,7 +683,9 @@ def main():
                   "**NOT AVAILABLE**: no Berryman et al. (2015) mapping "
                   "for this zone; add it to `lib/berryman_params.py` "
                   "(step 1 stops without it)")
-    if not use_ptha:
+    if args.width_km is not None:
+        width_str = f"{args.width_km:g} km (`--width-km`)"
+    elif not use_ptha:
         width_str = "50 km (the general default)"
     else:
         try:
@@ -670,8 +708,10 @@ def main():
             mesh_line = (f"`--cell-size strasser --cell-k {args.cell_k:g}`: no unit source larger "
                          f"than the Mmin rupture / {args.cell_k:g}")
         else:
+            _sizes = ([f"`--length-km {args.length_km:g}`"] if args.length_km is not None else []) \
+                + ([f"`--width-km {args.width_km:g}`"] if args.width_km is not None else [])
             mesh_line = (f"`--columns {args.columns}`, `--discretizer {args.discretizer}`, "
-                         f"cells of about 50 km")
+                         + ("cell size set with " + ", ".join(_sizes) if _sizes else "cells of about 50 km"))
     rupture_line = ("local: each rupture is sized from the real km of the cells where it sits, "
                     "with the overlap correction q" if args.rupture_size == "local"
                     else "rptha's rule: one block of cells per magnitude")

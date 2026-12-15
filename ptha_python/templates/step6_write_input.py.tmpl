@@ -55,6 +55,15 @@ file as-is, nothing re-derives it from Berryman/SLAB/GCMT behind your
 back. To discard your edits and regenerate from scratch, either delete the
 file yourself or pass --force.
 
+Exception: the unit-source LENGTH (desired_unit_source_length). It sets the
+number of along-strike columns, and convergent_slip_profile and
+convergence_profile hold one value per column, computed by step 3 on the old
+mesh. Editing only the JSON makes step 7 stop with "has N values but the
+source has M along-strike columns". Change DESIRED_LENGTH_KM in step 2 instead
+(or generate a new folder with --length-km) and run steps 2, 3, 5, 6 --force,
+7, 7b, 7d and 9 again. The width only changes the rows, so it is safe to edit
+in the JSON alone.
+
 Run from the repository root:
     python {{FOLDER}}/steps/step6_write_input.py
     python {{FOLDER}}/steps/step6_write_input.py --force   # overwrite an edited JSON
